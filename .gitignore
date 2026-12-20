@@ -22,3 +22,11 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# local personal knowledge base
+docs/knowledge-base/
+
+# design curation & raw exploration mocks (keep DESIGN_SYSTEM.md tracked)
+docs/design/asset-library/
+docs/design/explore-2026-12-20/
+docs/design/bg-templates/

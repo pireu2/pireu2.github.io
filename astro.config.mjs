@@ -7,4 +7,5 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://pireu2.github.io',
   integrations: [react(), sitemap()],
+  devToolbar: { enabled: false },
 });

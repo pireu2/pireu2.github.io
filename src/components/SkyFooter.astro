@@ -1,0 +1,345 @@
+---
+import { PROFILE } from '../data/profile';
+---
+
+<footer class="sky-footer" id="sky-footer">
+  <div class="sky-descent" aria-hidden="true"></div>
+
+  <div class="horizon-stage horizon-interactive">
+    <div class="folio-container footer-content">
+      <div class="footer-grid">
+        <div class="footer-col-brand">
+          <p class="footer-brand font-blackletter">{PROFILE.name}</p>
+          <p class="footer-bio">
+            Software Engineer Intern at Apple · M.Sc. at TUM, Munich.
+          </p>
+          <div class="footer-social">
+            <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" class="sky-link">
+              GitHub ↗
+            </a>
+            <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer" class="sky-link">
+              LinkedIn ↗
+            </a>
+            <a href={PROFILE.links.org} target="_blank" rel="noopener noreferrer" class="sky-link">
+              OnlyChuds ↗
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Navigation</h3>
+          <ul class="footer-list">
+            <li><a href="/#work" class="sky-link">Work</a></li>
+            <li><a href="/#route" class="sky-link">Route</a></li>
+            <li><a href="/projects" class="sky-link">All Projects</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Selected works</h3>
+          <ul class="footer-list">
+            <li>
+              <a href="https://github.com/OnlyChuds/hrt-algo-arena" target="_blank" rel="noopener noreferrer" class="sky-link">
+                HRT × muniQuant ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/OnlyChuds/takt-engine" target="_blank" rel="noopener noreferrer" class="sky-link">
+                Takt Engine ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/pireu2/chronolux" target="_blank" rel="noopener noreferrer" class="sky-link">
+                ChronoLux DXR ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span>© 2026 Sebastian Duică · Munich, Bavaria</span>
+        <span class="footer-colophon">
+          Horizon after Bruegel · Cursors via EU4 set (d0reo / Paradox, CC-BY-NC)
+        </span>
+      </div>
+    </div>
+
+    <div class="horizon-canvas-wrap" id="horizon-stage" aria-hidden="true">
+      <img
+        src="/art/footer-horizon.webp"
+        alt="Pieter Bruegel's Landscape with the Fall of Icarus beneath a pale celadon sky"
+        class="horizon-fallback"
+        width="1920"
+        height="1280"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </div>
+</footer>
+
+<style>
+  .sky-footer {
+    position: relative;
+    z-index: 3;
+    margin-top: clamp(2.25rem, 4vw, 3.5rem);
+    background-color: var(--sky-celadon);
+    color: var(--sky-ink);
+  }
+
+  /* Compact alabaster (#FAFAF8) -> luminous pale celadon (#DEE4DB) descent */
+  .sky-descent {
+    height: 72px;
+    background: linear-gradient(
+      to bottom,
+      var(--bg-canvas) 0%,
+      #EFF2EC 50%,
+      var(--sky-celadon) 100%
+    );
+  }
+
+  .horizon-stage {
+    position: relative;
+    background-color: var(--sky-celadon);
+    overflow: hidden;
+  }
+
+  .footer-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 1rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 1rem;
+    padding-bottom: 0.9rem;
+  }
+
+  .footer-col-brand {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 768px) {
+    .horizon-stage {
+      height: clamp(620px, 55vw, 1010px);
+    }
+
+    .footer-content {
+      padding-top: 0.85rem;
+      padding-bottom: 0;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 0.65rem;
+    }
+
+    .footer-col-brand {
+      grid-column: auto;
+    }
+  }
+
+  .footer-brand {
+    font-size: 1.75rem;
+    line-height: 1.05;
+    margin: 0 0 0.45rem;
+    color: var(--sky-ink);
+  }
+
+  .footer-bio {
+    margin: 0 0 0.6rem;
+    max-width: 42ch;
+    font-size: 0.9rem;
+    color: var(--sky-ink-muted);
+  }
+
+  .footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.1rem;
+  }
+
+  .footer-col-title {
+    margin: 0 0 0.4rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--sky-ink-muted);
+  }
+
+  .footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .sky-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--sky-ink);
+    text-decoration: none;
+    transition: color 150ms var(--ease-crisp);
+  }
+
+  @media (min-width: 768px) {
+    .sky-link {
+      min-height: 26px;
+    }
+  }
+
+  .sky-link:hover {
+    color: var(--accent-rubric);
+  }
+
+  .footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1.5rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--sky-rule);
+    font-size: 0.81rem;
+    color: var(--sky-ink-muted);
+  }
+
+  .horizon-canvas-wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    margin-top: -12px;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent 0px, #000 24px, #000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0px, #000 24px, #000 100%);
+  }
+
+  @media (min-width: 768px) {
+    .horizon-canvas-wrap {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      margin-top: 0;
+    }
+  }
+
+  .horizon-fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 74%;
+    display: block;
+    pointer-events: none;
+  }
+</style>
+
+<script>
+  import { depthLayer } from '../lib/depth';
+
+  const stage = document.getElementById('horizon-stage');
+  const footer = document.getElementById('sky-footer');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (stage && footer && !reduced) {
+    depthLayer(stage, {
+      src: '/art/footer-horizon.webp',
+      depth: '/art/footer-depth.png',
+      position: [0.5, 0.74],
+      anchor: [0.5, 0.85],
+      focus: 0.14,
+      zoom: 0.02,
+      shift: [0, 0],
+      edge: 'clamp',
+    })
+      .then((layer) => {
+        const fallback = stage.querySelector('.horizon-fallback') as HTMLElement | null;
+        if (fallback) fallback.style.opacity = '0';
+
+        let targetX = 0;
+        let targetY = 0;
+        let smX = 0;
+        let smY = 0;
+        let scrollZoom = 0.02;
+        let isVisible = false;
+        let rafId = 0;
+
+        const updateScrollZoom = () => {
+          const rect = footer.getBoundingClientRect();
+          const vh = window.innerHeight || 900;
+          const t = Math.min(1, Math.max(0, (vh - rect.top) / Math.max(1, vh + rect.height * 0.4)));
+          scrollZoom = 0.02 + t * 0.085;
+        };
+
+        if (finePointer) {
+          footer.addEventListener(
+            'pointermove',
+            (e) => {
+              const r = footer.getBoundingClientRect();
+              targetX = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+              targetY = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
+            },
+            { passive: true },
+          );
+          footer.addEventListener(
+            'pointerleave',
+            () => {
+              targetX = 0;
+              targetY = 0;
+            },
+            { passive: true },
+          );
+        }
+
+        window.addEventListener('scroll', updateScrollZoom, { passive: true });
+        updateScrollZoom();
+
+        const t0 = performance.now();
+        const animate = (now: number) => {
+          if (!isVisible) {
+            rafId = 0;
+            return;
+          }
+          if (!finePointer) {
+            const elapsed = (now - t0) * 0.001;
+            targetX = Math.sin(elapsed * 0.55) * 0.45;
+            targetY = Math.cos(elapsed * 0.4) * 0.25;
+          }
+          smX += (targetX - smX) * 0.08;
+          smY += (targetY - smY) * 0.08;
+          const maxShiftX = Math.min(stage.clientWidth * 0.045, 64);
+          layer.set({
+            shift: [-smX * maxShiftX, -smY * 20],
+            zoom: scrollZoom,
+          });
+          rafId = requestAnimationFrame(animate);
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            isVisible = entries.some((entry) => entry.isIntersecting);
+            if (isVisible && !rafId) {
+              rafId = requestAnimationFrame(animate);
+            }
+          },
+          { rootMargin: '120px 0px' },
+        );
+        observer.observe(footer);
+      })
+      .catch(() => {
+        // WebGL2 unavailable: static <img> fallback stays visible
+      });
+  }
+</script>

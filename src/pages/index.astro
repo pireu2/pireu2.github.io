@@ -1,13 +1,907 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import SkyFooter from '../components/SkyFooter.astro';
+import ArchivalBackground from '../components/ArchivalBackground.astro';
+import { AWARDS, CERTIFICATIONS, PROFILE, ROUTE_STOPS } from '../data/profile';
+import { FLAGSHIP_PROJECTS } from '../data/projects';
+
+const featuredProjects = FLAGSHIP_PROJECTS.filter((p) => p.featured);
+const leadProject = featuredProjects.find((p) => p.lead);
+const gridProjects = featuredProjects.filter((p) => !p.lead);
 ---
 
 <BaseLayout
-  title="pireu2"
-  description="Personal website."
+  title="Sebastian Duică — Software, Data & Applied AI"
+  description="Personal portfolio and engineering atlas of Sebastian Duică: Software Engineer Intern at Apple (Wireless Data Science), M.Sc. Data Engineering & Analytics at TUM."
 >
-  <main>
-    <h1>pireu2</h1>
-    <p>Astro + React + TypeScript initialized for GitHub Pages.</p>
-  </main>
+  <div class="page-shell">
+    <Header active="home" />
+
+    <div class="content-wrap">
+      <ArchivalBackground />
+
+      <main class="folio-container">
+        <!-- HERO (Approved Centered Layout) -->
+        <section class="hero-section" id="hero-section" aria-labelledby="hero-title">
+          <h1 id="hero-title" class="hero-title font-blackletter">{PROFILE.headline}</h1>
+
+          <p class="hero-lead">{PROFILE.lead}</p>
+
+          <div class="hero-actions">
+            <a
+              href={PROFILE.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-cartouche"
+            >
+              <svg class="btn-cartouche-svg" viewBox="0 0 176 46" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cartouche-obsidian" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="var(--cartouche-top, #222624)" />
+                    <stop offset="58%" stop-color="var(--cartouche-mid, #151816)" />
+                    <stop offset="100%" stop-color="var(--cartouche-bot, #101211)" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M 9,1 L 167,1 A 8,8 0 0 0 175,9 L 175,37 A 8,8 0 0 0 167,45 L 9,45 A 8,8 0 0 0 1,37 L 1,9 A 8,8 0 0 0 9,1 Z"
+                  fill="url(#cartouche-obsidian)"
+                />
+                <path
+                  class="btn-cartouche-outer"
+                  d="M 9,1 L 167,1 A 8,8 0 0 0 175,9 L 175,37 A 8,8 0 0 0 167,45 L 9,45 A 8,8 0 0 0 1,37 L 1,9 A 8,8 0 0 0 9,1 Z"
+                  fill="none"
+                  stroke-width="1"
+                  vector-effect="non-scaling-stroke"
+                />
+                <path
+                  d="M 11.2,4.2 L 164.8,4.2 A 7,7 0 0 0 171.8,11.2 L 171.8,34.8 A 7,7 0 0 0 164.8,41.8 L 11.2,41.8 A 7,7 0 0 0 4.2,34.8 L 4.2,11.2 A 7,7 0 0 0 11.2,4.2 Z"
+                  fill="none"
+                  stroke="rgba(197, 179, 141, 0.26)"
+                  stroke-width="0.75"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+              <svg class="btn-cartouche-pin btn-cartouche-pin--left" viewBox="0 0 10 10" aria-hidden="true">
+                <path d="M5 0.8 L9.2 5 L5 9.2 L0.8 5 Z" fill="#181B19" stroke="#C5B38D" stroke-width="1" />
+                <circle cx="5" cy="5" r="1.25" fill="#9A2B22" />
+              </svg>
+              <svg class="btn-cartouche-pin btn-cartouche-pin--right" viewBox="0 0 10 10" aria-hidden="true">
+                <path d="M5 0.8 L9.2 5 L5 9.2 L0.8 5 Z" fill="#181B19" stroke="#C5B38D" stroke-width="1" />
+                <circle cx="5" cy="5" r="1.25" fill="#9A2B22" />
+              </svg>
+              <span class="btn-cartouche-label">Get in Touch</span>
+            </a>
+            <a href="/projects" class="btn-secondary">Explore All 13 Projects</a>
+            <a
+              href={PROFILE.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="quiet-link"
+            >
+              GitHub ↗
+            </a>
+          </div>
+
+          <p class="hero-availability">
+            Open to Summer 2027 SWE, Data &amp; Quant engineering roles in Munich and beyond.
+          </p>
+        </section>
+
+        <!-- SELECTED WORK -->
+        <section id="work" class="page-section" aria-labelledby="work-heading">
+          <div class="section-head">
+            <h2 id="work-heading" class="chapter-heading">Selected Work</h2>
+          </div>
+
+          {leadProject && (
+            <article class="card-surface lead-card">
+              {leadProject.accent && (
+                <img
+                  src={leadProject.accent.src}
+                  alt=""
+                  aria-hidden="true"
+                  class={`card-accent card-accent--${leadProject.accent.variant}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <div class="lead-main">
+                <div class="card-header-row">
+                  <span class="rubric-pill">{leadProject.badge}</span>
+                  <span class="card-date tabular">{leadProject.date}</span>
+                </div>
+                <h3 class="card-title lead-title">{leadProject.title}</h3>
+                <p class="card-summary">{leadProject.summary}</p>
+                <div class="card-bottom">
+                  <span class="card-stack">{leadProject.stack}</span>
+                  <div class="card-links">
+                    {leadProject.links.map((link) => (
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="card-link"
+                      >
+                        {link.label} ↗
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div class="lead-metrics" aria-label="Key verified metrics">
+                <div class="metric-row">
+                  <span class="metric-num tabular">3.5236</span>
+                  <span class="metric-lbl">5-Fold CV Sharpe</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-num tabular">+9.14%</span>
+                  <span class="metric-lbl">Annualized Return</span>
+                </div>
+                <div class="metric-row">
+                  <span class="metric-num tabular">93.8%</span>
+                  <span class="metric-lbl">H2 170d Win Rate</span>
+                </div>
+              </div>
+            </article>
+          )}
+
+          <div class="work-grid">
+            {gridProjects.map((project) => (
+              <article class="card-surface">
+                {project.accent && (
+                  <img
+                    src={project.accent.src}
+                    alt=""
+                    aria-hidden="true"
+                    class={`card-accent card-accent--${project.accent.variant}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <div>
+                  <div class="card-header-row">
+                    {project.isHonour ? (
+                      <span class="rubric-pill">{project.badge}</span>
+                    ) : (
+                      <span class="context-label">{project.badge}</span>
+                    )}
+                    <span class="card-date tabular">{project.date}</span>
+                  </div>
+
+                  <h3 class="card-title">{project.title}</h3>
+                  <p class="card-summary">{project.summary}</p>
+                </div>
+
+                <div class="card-foot">
+                  <p class="card-metrics-line tabular">
+                    {project.metrics.join(' · ')}
+                  </p>
+
+                  <div class="card-bottom">
+                    <span class="card-stack">{project.stack}</span>
+                    <div class="card-links">
+                      {project.links.map((link) => (
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="card-link"
+                        >
+                          {link.label} ↗
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div class="atlas-link-row">
+            <a href="/projects" class="atlas-editorial-link">
+              Browse all 13 projects →
+            </a>
+          </div>
+        </section>
+
+        <!-- SCHEDEL PRAGUE PANORAMA BREAK (10th Piece) -->
+        <div class="panorama-break" aria-hidden="true">
+          <img
+            src="/art/plates/schedel-prague-plate.webp"
+            alt=""
+            class="panorama-img"
+            width="1400"
+            height="554"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <!-- THE ROUTE -->
+        <section id="route" class="page-section route-section" aria-labelledby="route-heading">
+          <div class="section-head">
+            <h2 id="route-heading" class="chapter-heading">The Route</h2>
+          </div>
+
+          <div class="route-timeline" id="route-timeline">
+            <svg class="route-spine" viewBox="0 0 24 600" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="12" y1="0" x2="12" y2="600" stroke="rgba(17, 19, 18, 0.1)" stroke-width="1.5" />
+              <line
+                id="route-ink"
+                x1="12"
+                y1="0"
+                x2="12"
+                y2="600"
+                stroke="#9A2B22"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+
+            <div class="route-stops">
+              {ROUTE_STOPS.map((stop) => (
+                <article class="route-stop">
+                  <div class="stop-crest-col">
+                    <img
+                      src={stop.crest}
+                      alt={stop.crestAlt}
+                      class="stop-crest-img"
+                      width="120"
+                      height="120"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+
+                  <div class="card-surface stop-card">
+                    <div class="stop-header">
+                      <div>
+                        <h3 class="stop-city">{stop.city}</h3>
+                        <p class="stop-region">{stop.region}</p>
+                      </div>
+                      <span class="stop-period tabular">{stop.period}</span>
+                    </div>
+
+                    <div class="stop-entries">
+                      {stop.entries.map((entry) => (
+                        <div class="stop-entry">
+                          <div class="entry-head">
+                            <strong>{entry.role}</strong>
+                            <span class="entry-org">· {entry.org}</span>
+                            <span class="entry-dates tabular">{entry.dates}</span>
+                          </div>
+                          <p class="entry-detail">{entry.detail}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <!-- HONOURS & CREDENTIALS (2-Column Asymmetric Split) -->
+        <section id="honours" class="page-section" aria-labelledby="honours-heading">
+          <div class="section-head">
+            <h2 id="honours-heading" class="chapter-heading">Honours &amp; Credentials</h2>
+          </div>
+
+          <div class="honours-split">
+            <div class="card-surface honours-card" role="table" aria-label="Competitions and awards">
+              {AWARDS.map((award) => (
+                <div class="honour-row" role="row">
+                  <span
+                    class:list={['honour-place', { 'is-first': award.isFirstPlace }]}
+                    role="cell"
+                  >
+                    {award.placement}
+                  </span>
+                  <span class="honour-event" role="cell">
+                    {award.event}
+                    {award.project && award.repoUrl && (
+                      <>
+                        {' — '}
+                        <a
+                          href={award.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-link"
+                        >
+                          {award.project} ↗
+                        </a>
+                      </>
+                    )}
+                  </span>
+                  <span class="honour-date tabular" role="cell">{award.date}</span>
+                </div>
+              ))}
+            </div>
+
+            <div class="honours-aside">
+              <div class="card-surface ledger-card">
+                <img
+                  src="/art/plates/ortelius-bavaria-plate.webp"
+                  alt=""
+                  aria-hidden="true"
+                  class="card-accent card-accent--br"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <h3 class="ledger-subhead">Summer 2027</h3>
+                <p class="availability-copy">{PROFILE.availability}</p>
+                <div class="availability-links">
+                  <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer" class="card-link">
+                    Connect on LinkedIn ↗
+                  </a>
+                  <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" class="card-link">
+                    GitHub (@pireu2) ↗
+                  </a>
+                </div>
+              </div>
+
+              <div class="card-surface ledger-card">
+                <h3 class="ledger-subhead">Verified credentials</h3>
+                <ul class="cert-list">
+                  {CERTIFICATIONS.map((cert) => (
+                    <li>
+                      <a href={cert.url} target="_blank" rel="noopener noreferrer" class="cert-link">
+                        {cert.title} ↗
+                      </a>
+                      <span class="cert-meta tabular"> · {cert.issuer}, {cert.date}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <SkyFooter />
+  </div>
 </BaseLayout>
+
+<style>
+  .content-wrap {
+    position: relative;
+  }
+
+  /* Hero */
+  .hero-section {
+    padding: clamp(2.75rem, 7vh, 6.75rem) 0 clamp(2rem, 4.5vh, 4rem);
+    max-width: 760px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: var(--text-display);
+    line-height: 1.02;
+    margin: 0 0 1.2rem;
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  .hero-lead {
+    font-size: var(--text-lead);
+    line-height: 1.56;
+    color: var(--ink-body);
+    margin: 0 auto 2rem;
+    max-width: 58ch;
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 0.95rem;
+  }
+
+  .hero-availability {
+    margin: 1.15rem 0 0;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  /* Sections */
+  .page-section {
+    padding-top: var(--space-section);
+  }
+
+  /* Lead Card */
+  .lead-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  @media (min-width: 860px) {
+    .lead-card {
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+  }
+
+  .lead-title {
+    font-size: 1.36rem;
+  }
+
+  .lead-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  @media (min-width: 860px) {
+    .lead-metrics {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-top: 0;
+      padding-left: 1.75rem;
+      border-top: none;
+      border-left: 1px solid var(--border-subtle);
+    }
+  }
+
+  .metric-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  @media (min-width: 860px) {
+    .metric-row {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .metric-row:first-child {
+      padding-top: 0;
+    }
+
+    .metric-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+  }
+
+  .metric-num {
+    font-size: 1.32rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+    line-height: 1.15;
+  }
+
+  .metric-lbl {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  /* 2x2 Grid (aligned flush across rows) */
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 780px) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .atlas-link-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .atlas-editorial-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    text-decoration: none;
+    transition: color 150ms var(--ease-crisp);
+  }
+
+  .atlas-editorial-link:hover {
+    color: var(--accent-rubric);
+  }
+
+  /* Schedel Prague Panorama Chapter Break */
+  .panorama-break {
+    width: 100%;
+    max-width: 960px;
+    margin: clamp(2.5rem, 4.5vw, 3.75rem) auto clamp(0.5rem, 1.5vw, 1rem);
+    height: clamp(160px, 19vw, 320px);
+    overflow: hidden;
+    pointer-events: none;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in;
+  }
+
+  .panorama-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    mix-blend-mode: multiply;
+    opacity: 0.78;
+    display: block;
+    user-select: none;
+  }
+
+  .route-section {
+    padding-top: clamp(2.25rem, 4vw, 3.25rem);
+  }
+
+  /* Route Timeline */
+  .route-timeline {
+    position: relative;
+  }
+
+  .route-spine {
+    position: absolute;
+    left: 36px;
+    top: 32px;
+    bottom: 32px;
+    width: 24px;
+    height: calc(100% - 64px);
+    pointer-events: none;
+  }
+
+  @media (min-width: 720px) {
+    .route-spine {
+      left: 56px;
+    }
+  }
+
+  .route-stops {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .route-stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 1.15rem;
+    align-items: start;
+  }
+
+  @media (min-width: 720px) {
+    .route-stop {
+      grid-template-columns: 136px 1fr;
+      gap: 1.75rem;
+    }
+  }
+
+  .stop-crest-col {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    padding-top: 0.3rem;
+  }
+
+  .stop-crest-img {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(16, 20, 18, 0.14));
+  }
+
+  @media (min-width: 720px) {
+    .stop-crest-img {
+      width: 120px;
+      height: 120px;
+    }
+  }
+
+  .stop-card {
+    padding: 1.35rem 1.5rem;
+  }
+
+  .stop-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 1rem;
+  }
+
+  .stop-city {
+    margin: 0;
+    font-size: 1.22rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+  }
+
+  .stop-region {
+    margin: 0.15rem 0 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+
+  .stop-period {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-rubric);
+  }
+
+  .stop-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.45rem;
+    font-size: 0.96rem;
+    color: var(--ink-primary);
+  }
+
+  .entry-org {
+    color: var(--ink-body);
+  }
+
+  .entry-dates {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .entry-detail {
+    margin: 0.25rem 0 0;
+    font-size: 0.93rem;
+    color: var(--ink-body);
+  }
+
+  /* Honours & Credentials (2-Column Asymmetric Split) */
+  .honours-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  @media (min-width: 960px) {
+    .honours-split {
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 1.35rem;
+    }
+  }
+
+  .honours-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .honours-card {
+    padding: 0.4rem 1.5rem;
+  }
+
+  .honour-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem 1.25rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    align-items: center;
+  }
+
+  .honour-row:last-child {
+    border-bottom: none;
+  }
+
+  @media (min-width: 720px) {
+    .honour-row {
+      grid-template-columns: 175px 1fr 82px;
+    }
+  }
+
+  .honour-place {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .honour-place.is-first {
+    color: var(--accent-rubric);
+  }
+
+  .honour-event {
+    font-size: 0.95rem;
+    color: var(--ink-primary);
+  }
+
+  .inline-link {
+    color: var(--ink-primary);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
+  }
+
+  .inline-link:hover {
+    color: var(--accent-rubric);
+    text-decoration-color: var(--accent-rubric);
+  }
+
+  .honour-date {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 720px) {
+    .honour-date {
+      text-align: right;
+    }
+  }
+
+  .ledger-card {
+    justify-content: flex-start;
+  }
+
+  .ledger-subhead {
+    margin: 0 0 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink-primary);
+  }
+
+  .cert-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+  }
+
+  .cert-link {
+    color: var(--ink-primary);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .cert-link:hover {
+    color: var(--accent-rubric);
+  }
+
+  .cert-meta {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .availability-copy {
+    margin: 0 0 0.9rem;
+    font-size: 0.95rem;
+    color: var(--ink-body);
+  }
+
+  .availability-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  @media (max-width: 480px) {
+    .lead-metrics {
+      gap: 0.5rem;
+    }
+
+    .metric-num {
+      font-size: 1.12rem;
+    }
+
+    .metric-lbl {
+      font-size: 0.72rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .route-spine {
+      left: 26px;
+    }
+
+    .route-stop {
+      grid-template-columns: 76px 1fr;
+      gap: 0.75rem;
+    }
+
+    .stop-crest-img {
+      width: 68px;
+      height: 68px;
+    }
+
+    .stop-card {
+      padding: 1.1rem 1.15rem;
+    }
+
+    .entry-dates {
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .honours-card {
+      padding: 0.25rem 1.15rem;
+    }
+  }
+</style>
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Single rAF-Gated Scroll Choreography (Route Ink)
+  const timeline = document.getElementById('route-timeline');
+  const inkLine = document.getElementById('route-ink') as SVGLineElement | null;
+
+  if (timeline && inkLine) {
+    const totalLen = 600;
+    inkLine.style.strokeDasharray = `${totalLen}`;
+
+    if (reduced) {
+      inkLine.style.strokeDashoffset = '0';
+    } else {
+      inkLine.style.strokeDashoffset = `${totalLen}`;
+      let queued = false;
+
+      const updateScroll = () => {
+        queued = false;
+        const vh = window.innerHeight || 900;
+        const routeRect = timeline.getBoundingClientRect();
+
+        const start = vh * 0.78;
+        const routeT = Math.min(1, Math.max(0, (start - routeRect.top) / Math.max(1, routeRect.height * 0.88)));
+
+        inkLine.style.strokeDashoffset = `${(totalLen * (1 - routeT)).toFixed(2)}`;
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!queued) {
+            queued = true;
+            requestAnimationFrame(updateScroll);
+          }
+        },
+        { passive: true },
+      );
+      updateScroll();
+    }
+  }
+</script>

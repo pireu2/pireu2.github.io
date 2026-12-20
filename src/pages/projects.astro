@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import SkyFooter from '../components/SkyFooter.astro';
+import ArchivalBackground from '../components/ArchivalBackground.astro';
+import ProjectAtlas from '../components/ProjectAtlas';
+---
+
+<BaseLayout
+  title="Atlas of Works — Sebastian Duică"
+  description="Engineering portfolio of 13 public builds by Sebastian Duică across quantitative research, multi-agent AI, full-stack GIS platforms, and DirectX 12 / OpenGL graphics."
+>
+  <div class="page-shell">
+    <Header active="projects" />
+
+    <div class="content-wrap">
+      <ArchivalBackground />
+
+      <main class="folio-container atlas-main">
+        <div class="atlas-intro">
+          <h1 class="atlas-title font-blackletter">Atlas of Works</h1>
+          <p class="atlas-lead">
+            Thirteen public builds across quantitative research, multi-agent workflows, geospatial platforms, and real-time graphics.
+          </p>
+        </div>
+
+        <ProjectAtlas client:load />
+      </main>
+    </div>
+
+    <SkyFooter />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .content-wrap {
+    position: relative;
+  }
+
+  .atlas-main {
+    padding-top: clamp(2.75rem, 5.5vw, 4.25rem);
+  }
+
+  .atlas-intro {
+    margin-bottom: 1.75rem;
+    max-width: 660px;
+  }
+
+  .atlas-title {
+    font-size: var(--text-display);
+    line-height: 1.04;
+    margin: 0 0 0.75rem;
+    color: var(--ink-primary);
+  }
+
+  .atlas-lead {
+    margin: 0;
+    font-size: var(--text-lead);
+    color: var(--ink-body);
+  }
+
+  .atlas-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .filter-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-body);
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 1px 2px rgba(16, 20, 18, 0.03);
+    transition: background-color 150ms var(--ease-crisp), color 150ms var(--ease-crisp), border-color 150ms var(--ease-crisp);
+  }
+
+  .filter-tab:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+  }
+
+  .filter-tab.is-selected {
+    background-color: var(--accent-obsidian);
+    border-color: var(--accent-obsidian);
+    color: #FFFFFF;
+  }
+
+  .filter-count {
+    font-size: 0.78rem;
+    opacity: 0.75;
+  }
+
+  .atlas-group {
+    margin-bottom: 3rem;
+  }
+
+  .atlas-group-title {
+    margin: 0 0 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink-primary);
+  }
+
+  .atlas-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 780px) {
+    .atlas-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .ledger-shell {
+    padding: 0.4rem 1.5rem;
+  }
+
+  .ledger-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .ledger-row:last-child {
+    border-bottom: none;
+  }
+
+  @media (min-width: 780px) {
+    .ledger-row {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+  }
+
+  .ledger-row-title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.75rem;
+  }
+
+  .ledger-row-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink-primary);
+  }
+
+  .ledger-row-cat {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .ledger-row-summary {
+    margin: 0.25rem 0 0.35rem;
+    font-size: 0.93rem;
+    color: var(--ink-body);
+    max-width: 66ch;
+  }
+
+  .ledger-row-stack {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+
+  .ledger-row-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 780px) {
+    .ledger-row-side {
+      align-items: flex-end;
+    }
+  }
+
+  .ledger-row-date {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+</style>

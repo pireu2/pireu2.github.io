@@ -1,11 +1,18 @@
 ---
+import '@fontsource/pirata-one/400.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
 interface Props {
   title: string;
   description: string;
   ogImage?: string;
 }
 
-const { title, description, ogImage } = Astro.props;
+const { title, description, ogImage = '/art/og-image.jpg' } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = ogImage ? new URL(ogImage, Astro.site) : undefined;
 ---
@@ -16,6 +23,9 @@ const ogImageURL = ogImage ? new URL(ogImage, Astro.site) : undefined;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <title>{title}</title>
     <meta name="description" content={description} />

@@ -1,0 +1,153 @@
+---
+import { PROFILE } from '../data/profile';
+
+interface Props {
+  active?: 'home' | 'projects';
+}
+
+const { active = 'home' } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="folio-container header-inner">
+    <a href="/" class="brand-mark" aria-label="Sebastian Duică — Home">
+      <span class="brand-monogram font-blackletter" aria-hidden="true">S</span>
+      <span class="brand-name">{PROFILE.name}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#work" class="nav-link">Work</a>
+      <a href="/#route" class="nav-link">Route</a>
+      <a href="/projects" class:list={['nav-link', { 'is-active': active === 'projects' }]}>Projects</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a
+        href={PROFILE.links.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-link nav-ext"
+      >
+        GitHub ↗
+      </a>
+      <a
+        href={PROFILE.links.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-link nav-ext"
+      >
+        LinkedIn ↗
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    background-color: rgba(250, 250, 248, 0.90);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    text-decoration: none;
+    color: var(--ink-primary);
+  }
+
+  .brand-monogram {
+    font-size: 1.55rem;
+    line-height: 1;
+    color: var(--accent-rubric);
+  }
+
+  .brand-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.45rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink-body);
+    border-radius: var(--radius-sm);
+    transition: color 150ms var(--ease-crisp), background-color 150ms var(--ease-crisp);
+  }
+
+  @media (min-width: 640px) {
+    .header-inner {
+      gap: 1rem;
+    }
+
+    .brand-mark {
+      gap: 0.6rem;
+    }
+
+    .site-nav {
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      padding: 0 0.65rem;
+      font-size: 0.88rem;
+    }
+  }
+
+  .nav-link:hover {
+    color: var(--ink-primary);
+    background-color: rgba(17, 19, 18, 0.04);
+  }
+
+  .nav-link.is-active {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .nav-sep,
+  .nav-ext {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .nav-sep {
+      display: block;
+      width: 1px;
+      height: 16px;
+      margin-inline: 0.35rem;
+      background-color: var(--border-strong);
+    }
+
+    .nav-ext {
+      display: inline-flex;
+      color: var(--ink-muted);
+    }
+  }
+</style>

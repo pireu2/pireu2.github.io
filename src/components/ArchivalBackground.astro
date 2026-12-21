@@ -1,24 +1,16 @@
 ---
-// Shared 9-plate archival background composition (desktop & mobile)
+// Shared 8-plate archival background composition (desktop & mobile)
+// Pure-CSS subtle ambient motion (gentle flank float + slow clockwork dials).
 ---
 
 <div class="atlas-bg-layer" aria-hidden="true">
-  <!-- Hero Top Trio: Astrolabe (Left), Portolan (Center), Dürer Skull (Right) -->
+  <!-- Hero Top Flanks: Astrolabe (Left), Dürer Skull (Right) -->
   <img
     src="/art/plates/astrolabe-plate.webp"
     alt=""
     class="bg-plate bg-astrolabe"
     width="1200"
     height="826"
-    loading="eager"
-    decoding="async"
-  />
-  <img
-    src="/art/plates/portolan-plate.webp"
-    alt=""
-    class="bg-plate bg-portolan"
-    width="1600"
-    height="1169"
     loading="eager"
     decoding="async"
   />
@@ -106,36 +98,60 @@
     height: auto;
     mix-blend-mode: multiply;
     user-select: none;
+    will-change: transform;
   }
 
-  /* Mobile (< 1024px): All 9 plates visible peeking from edges down the scroll */
+  @keyframes dialSpinCW {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes dialSpinCCW {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+
+  @keyframes flankDriftA {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(5px, -7px, 0);
+    }
+  }
+
+  @keyframes flankDriftB {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(-5px, 7px, 0);
+    }
+  }
+
+  /* Mobile (< 1024px): Calm edge-peeking plates down the scroll */
   .bg-astrolabe {
     top: 6px;
     left: -55px;
     width: 280px;
-    opacity: 0.34;
+    opacity: 0.16;
+    animation: flankDriftA 16s ease-in-out -3s infinite;
     mask-image:
-      linear-gradient(to right, #000 35%, transparent 94%),
+      linear-gradient(to right, #000 32%, transparent 90%),
       linear-gradient(to bottom, #000 50%, transparent 100%);
     -webkit-mask-image:
-      linear-gradient(to right, #000 35%, transparent 94%),
+      linear-gradient(to right, #000 32%, transparent 90%),
       linear-gradient(to bottom, #000 50%, transparent 100%);
-    mask-composite: intersect;
-    -webkit-mask-composite: source-in;
-  }
-
-  .bg-portolan {
-    top: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 480px;
-    opacity: 0.28;
-    mask-image:
-      radial-gradient(ellipse 46% 42% at 50% 42%, rgba(0, 0, 0, 0.32) 0%, #000 100%),
-      radial-gradient(ellipse 50% 48% at 50% 38%, rgba(0, 0, 0, 0.72) 20%, transparent 92%);
-    -webkit-mask-image:
-      radial-gradient(ellipse 46% 42% at 50% 42%, rgba(0, 0, 0, 0.32) 0%, #000 100%),
-      radial-gradient(ellipse 50% 48% at 50% 38%, rgba(0, 0, 0, 0.72) 20%, transparent 92%);
     mask-composite: intersect;
     -webkit-mask-composite: source-in;
   }
@@ -144,12 +160,13 @@
     top: -8px;
     right: -55px;
     width: 245px;
-    opacity: 0.36;
+    opacity: 0.17;
+    animation: flankDriftB 19s ease-in-out -7s infinite;
     mask-image:
-      linear-gradient(to left, #000 35%, transparent 94%),
+      linear-gradient(to left, #000 32%, transparent 90%),
       linear-gradient(to bottom, #000 50%, transparent 100%);
     -webkit-mask-image:
-      linear-gradient(to left, #000 35%, transparent 94%),
+      linear-gradient(to left, #000 32%, transparent 90%),
       linear-gradient(to bottom, #000 50%, transparent 100%);
     mask-composite: intersect;
     -webkit-mask-composite: source-in;
@@ -159,12 +176,13 @@
     top: 960px;
     left: -120px;
     width: 380px;
-    opacity: 0.30;
+    opacity: 0.14;
+    animation: flankDriftB 21s ease-in-out -5s infinite;
     mask-image:
-      linear-gradient(to right, #000 44%, transparent 95%),
+      linear-gradient(to right, #000 42%, transparent 94%),
       linear-gradient(to bottom, transparent 0%, #000 14%, #000 84%, transparent 100%);
     -webkit-mask-image:
-      linear-gradient(to right, #000 44%, transparent 95%),
+      linear-gradient(to right, #000 42%, transparent 94%),
       linear-gradient(to bottom, transparent 0%, #000 14%, #000 84%, transparent 100%);
     mask-composite: intersect;
     -webkit-mask-composite: source-in;
@@ -174,12 +192,13 @@
     top: 1850px;
     right: -80px;
     width: 310px;
-    opacity: 0.32;
+    opacity: 0.15;
+    animation: flankDriftA 17s ease-in-out -11s infinite;
     mask-image:
-      linear-gradient(to left, #000 44%, transparent 95%),
+      linear-gradient(to left, #000 42%, transparent 94%),
       linear-gradient(to bottom, transparent 0%, #000 14%, #000 84%, transparent 100%);
     -webkit-mask-image:
-      linear-gradient(to left, #000 44%, transparent 95%),
+      linear-gradient(to left, #000 42%, transparent 94%),
       linear-gradient(to bottom, transparent 0%, #000 14%, #000 84%, transparent 100%);
     mask-composite: intersect;
     -webkit-mask-composite: source-in;
@@ -189,12 +208,14 @@
     top: 3150px;
     right: -130px;
     width: 420px;
-    opacity: 0.36;
+    opacity: 0.17;
+    filter: saturate(0.6);
+    animation: flankDriftA 23s ease-in-out -4s infinite;
     mask-image:
-      linear-gradient(to left, #000 46%, transparent 96%),
+      linear-gradient(to left, #000 44%, transparent 95%),
       linear-gradient(to bottom, transparent 0%, #000 12%, #000 86%, transparent 100%);
     -webkit-mask-image:
-      linear-gradient(to left, #000 46%, transparent 96%),
+      linear-gradient(to left, #000 44%, transparent 95%),
       linear-gradient(to bottom, transparent 0%, #000 12%, #000 86%, transparent 100%);
     mask-composite: intersect;
     -webkit-mask-composite: source-in;
@@ -204,21 +225,26 @@
     top: 4200px;
     left: -170px;
     width: 420px;
-    opacity: 0.42;
-    mask-image: radial-gradient(circle at 50% 49.5%, #000 60%, rgba(0, 0, 0, 0.45) 68%, transparent 72%);
-    -webkit-mask-image: radial-gradient(circle at 50% 49.5%, #000 60%, rgba(0, 0, 0, 0.45) 68%, transparent 72%);
+    opacity: 0.20;
+    filter: saturate(0.6);
+    transform-origin: 50% 49.5%;
+    animation: dialSpinCW 180s linear infinite;
+    mask-image: radial-gradient(circle at 50% 49.5%, #000 58%, rgba(0, 0, 0, 0.42) 67%, transparent 72%);
+    -webkit-mask-image: radial-gradient(circle at 50% 49.5%, #000 58%, rgba(0, 0, 0, 0.42) 67%, transparent 72%);
   }
 
   .bg-virgil-solis {
     top: 5300px;
     left: -110px;
     width: 320px;
-    opacity: 0.36;
+    opacity: 0.17;
+    filter: saturate(0.6);
+    animation: flankDriftB 18s ease-in-out -9s infinite;
     mask-image:
-      linear-gradient(to right, #000 54%, transparent 96%),
+      linear-gradient(to right, #000 50%, transparent 94%),
       linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
     -webkit-mask-image:
-      linear-gradient(to right, #000 54%, transparent 96%),
+      linear-gradient(to right, #000 50%, transparent 94%),
       linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
     mask-composite: intersect;
     -webkit-mask-composite: source-in;
@@ -228,63 +254,51 @@
     top: 6150px;
     right: -130px;
     width: 360px;
-    opacity: 0.34;
-    mask-image: radial-gradient(circle, #000 52%, rgba(0, 0, 0, 0.45) 65%, transparent 73%);
-    -webkit-mask-image: radial-gradient(circle, #000 52%, rgba(0, 0, 0, 0.45) 65%, transparent 73%);
+    opacity: 0.16;
+    transform-origin: 50% 50%;
+    animation: dialSpinCCW 220s linear infinite;
+    mask-image: radial-gradient(circle, #000 50%, rgba(0, 0, 0, 0.42) 64%, transparent 73%);
+    -webkit-mask-image: radial-gradient(circle, #000 50%, rgba(0, 0, 0, 0.42) 64%, transparent 73%);
   }
 
-  /* Desktop (>= 1024px): Full-scale continuous flank composition (all top-anchored) */
+  /* Desktop (>= 1024px): Restrained archival watermarks */
   @media (min-width: 1024px) {
     .bg-astrolabe {
       top: 10px;
       left: -3.5vw;
       width: clamp(540px, 54vw, 1040px);
-      opacity: 0.44;
+      opacity: 0.22;
       mask-image:
-        linear-gradient(to right, #000 48%, transparent 96%),
-        linear-gradient(to bottom, #000 65%, transparent 100%);
+        linear-gradient(to right, #000 38%, transparent 88%),
+        linear-gradient(to bottom, #000 62%, transparent 100%);
       -webkit-mask-image:
-        linear-gradient(to right, #000 48%, transparent 96%),
-        linear-gradient(to bottom, #000 65%, transparent 100%);
-    }
-
-    .bg-portolan {
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: clamp(680px, 56vw, 1080px);
-      opacity: 0.34;
-      mask-image:
-        radial-gradient(ellipse 46% 42% at 50% 42%, rgba(0, 0, 0, 0.32) 0%, #000 100%),
-        radial-gradient(ellipse 50% 48% at 50% 38%, #000 35%, transparent 94%);
-      -webkit-mask-image:
-        radial-gradient(ellipse 46% 42% at 50% 42%, rgba(0, 0, 0, 0.32) 0%, #000 100%),
-        radial-gradient(ellipse 50% 48% at 50% 38%, #000 35%, transparent 94%);
+        linear-gradient(to right, #000 38%, transparent 88%),
+        linear-gradient(to bottom, #000 62%, transparent 100%);
     }
 
     .bg-durer-skull {
       top: -30px;
       right: -2.5vw;
       width: clamp(420px, 39vw, 750px);
-      opacity: 0.46;
+      opacity: 0.24;
       mask-image:
-        linear-gradient(to left, #000 52%, transparent 96%),
-        linear-gradient(to bottom, #000 68%, transparent 100%);
+        linear-gradient(to left, #000 42%, transparent 88%),
+        linear-gradient(to bottom, #000 65%, transparent 100%);
       -webkit-mask-image:
-        linear-gradient(to left, #000 52%, transparent 96%),
-        linear-gradient(to bottom, #000 68%, transparent 100%);
+        linear-gradient(to left, #000 42%, transparent 88%),
+        linear-gradient(to bottom, #000 65%, transparent 100%);
     }
 
     .bg-compass {
       top: 720px;
       left: clamp(-320px, -16vw, -140px);
       width: clamp(720px, 68vw, 1300px);
-      opacity: 0.42;
+      opacity: 0.20;
       mask-image:
-        linear-gradient(to right, #000 48%, transparent 95%),
+        linear-gradient(to right, #000 42%, transparent 90%),
         linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%);
       -webkit-mask-image:
-        linear-gradient(to right, #000 48%, transparent 95%),
+        linear-gradient(to right, #000 42%, transparent 90%),
         linear-gradient(to bottom, transparent 0%, #000 14%, #000 82%, transparent 100%);
     }
 
@@ -292,12 +306,12 @@
       top: 940px;
       right: -1vw;
       width: clamp(380px, 36vw, 690px);
-      opacity: 0.46;
+      opacity: 0.24;
       mask-image:
-        linear-gradient(to left, #000 46%, transparent 95%),
+        linear-gradient(to left, #000 42%, transparent 90%),
         linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
       -webkit-mask-image:
-        linear-gradient(to left, #000 46%, transparent 95%),
+        linear-gradient(to left, #000 42%, transparent 90%),
         linear-gradient(to bottom, transparent 0%, #000 12%, #000 84%, transparent 100%);
     }
 
@@ -305,12 +319,12 @@
       top: 1560px;
       right: -16vw;
       width: clamp(720px, 66vw, 1260px);
-      opacity: 0.54;
+      opacity: 0.26;
       mask-image:
-        linear-gradient(to left, #000 50%, transparent 96%),
+        linear-gradient(to left, #000 44%, transparent 90%),
         linear-gradient(to bottom, transparent 0%, #000 10%, #000 85%, transparent 100%);
       -webkit-mask-image:
-        linear-gradient(to left, #000 50%, transparent 96%),
+        linear-gradient(to left, #000 44%, transparent 90%),
         linear-gradient(to bottom, transparent 0%, #000 10%, #000 85%, transparent 100%);
     }
 
@@ -318,27 +332,34 @@
       top: 1700px;
       left: clamp(-320px, -16vw, -170px);
       width: clamp(620px, 56vw, 1080px);
-      opacity: 0.60;
+      opacity: 0.28;
     }
 
     .bg-aer-medallion {
       top: 2680px;
       right: clamp(-150px, -7vw, -60px);
       width: clamp(540px, 50vw, 960px);
-      opacity: 0.48;
+      opacity: 0.24;
     }
 
     .bg-virgil-solis {
       top: 2860px;
       left: clamp(-140px, -6.5vw, -60px);
       width: clamp(420px, 38vw, 730px);
-      opacity: 0.56;
+      opacity: 0.26;
       mask-image:
-        linear-gradient(to right, #000 62%, transparent 98%),
+        linear-gradient(to right, #000 54%, transparent 94%),
         linear-gradient(to bottom, transparent 0%, #000 10%, #000 76%, transparent 100%);
       -webkit-mask-image:
-        linear-gradient(to right, #000 62%, transparent 98%),
+        linear-gradient(to right, #000 54%, transparent 94%),
         linear-gradient(to bottom, transparent 0%, #000 10%, #000 76%, transparent 100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg-plate {
+      animation: none !important;
+      will-change: auto;
     }
   }
 </style>

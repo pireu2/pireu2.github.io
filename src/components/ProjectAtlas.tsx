@@ -31,15 +31,14 @@ export default function ProjectAtlas() {
 
   return (
     <div>
-      <div className="atlas-filters" role="tablist" aria-label="Filter projects by discipline">
+      <div className="atlas-filters" role="group" aria-label="Filter projects by discipline">
         {CATEGORIES.map((cat) => {
           const isSelected = active === cat;
           return (
             <button
               key={cat}
               type="button"
-              role="tab"
-              aria-selected={isSelected}
+              aria-pressed={isSelected}
               className={`filter-tab ${isSelected ? 'is-selected' : ''}`}
               onClick={() => setActive(cat)}
             >
@@ -50,7 +49,8 @@ export default function ProjectAtlas() {
         })}
       </div>
 
-      {flagships.length > 0 && (
+      <div key={active} className="atlas-results">
+        {flagships.length > 0 && (
         <section className="atlas-group" aria-label="Flagship projects">
           <h2 className="atlas-group-title">Flagship projects</h2>
 
@@ -69,19 +69,16 @@ export default function ProjectAtlas() {
                 )}
                 <div>
                   <div className="card-header-row">
-                    {project.isHonour ? (
-                      <span className="rubric-pill">{project.badge}</span>
-                    ) : (
-                      <span className="context-label">{project.badge}</span>
-                    )}
+                    <h3 className="card-title">{project.title}</h3>
                     <span className="card-date tabular">{project.date}</span>
                   </div>
-                  <h3 className="card-title">{project.title}</h3>
                   <p className="card-summary">{project.summary}</p>
                 </div>
 
                 <div className="card-foot">
-                  <p className="card-metrics-line tabular">{project.metrics.join(' · ')}</p>
+                  <p className={`card-highlight ${project.isHonour ? 'is-honour' : ''}`}>
+                    {project.highlight}
+                  </p>
                   <div className="card-bottom">
                     <span className="card-stack">{project.stack}</span>
                     <div className="card-links">
@@ -93,7 +90,7 @@ export default function ProjectAtlas() {
                           rel="noopener noreferrer"
                           className="card-link"
                         >
-                          {link.label} ↗
+                          {link.label}
                         </a>
                       ))}
                     </div>
@@ -132,7 +129,7 @@ export default function ProjectAtlas() {
                         rel="noopener noreferrer"
                         className="card-link"
                       >
-                        {link.label} ↗
+                        {link.label}
                       </a>
                     ))}
                   </div>
@@ -142,6 +139,7 @@ export default function ProjectAtlas() {
           </div>
         </section>
       )}
+      </div>
     </div>
   );
 }

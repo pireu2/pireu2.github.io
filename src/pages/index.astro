@@ -16,14 +16,28 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
   description="Personal portfolio and engineering atlas of Sebastian Duică: Software Engineer Intern at Apple (Wireless Data Science), M.Sc. Data Engineering & Analytics at TUM."
 >
   <div class="page-shell">
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <Header active="home" />
 
     <div class="content-wrap">
       <ArchivalBackground />
 
-      <main class="folio-container">
-        <!-- HERO (Approved Centered Layout) -->
+      <main id="main-content" class="folio-container">
+        <!-- HERO -->
         <section class="hero-section" id="hero-section" aria-labelledby="hero-title">
+          <div class="hero-arch-wrap" aria-hidden="true">
+            <div class="hero-arch-stone"></div>
+            <img
+              src="/art/portrait-bust.webp"
+              alt="Sebastian Duică"
+              class="hero-arch-img"
+              width="640"
+              height="640"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
           <h1 id="hero-title" class="hero-title font-blackletter">{PROFILE.headline}</h1>
 
           <p class="hero-lead">{PROFILE.lead}</p>
@@ -72,15 +86,7 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
               </svg>
               <span class="btn-cartouche-label">Get in Touch</span>
             </a>
-            <a href="/projects" class="btn-secondary">Explore All 13 Projects</a>
-            <a
-              href={PROFILE.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="quiet-link"
-            >
-              GitHub ↗
-            </a>
+            <a href="/projects" class="btn-secondary">Explore All My Projects</a>
           </div>
 
           <p class="hero-availability">
@@ -95,7 +101,7 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
           </div>
 
           {leadProject && (
-            <article class="card-surface lead-card">
+            <article class="card-surface lead-card" data-reveal style="--reveal-delay: 0ms">
               {leadProject.accent && (
                 <img
                   src={leadProject.accent.src}
@@ -108,48 +114,49 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
               )}
               <div class="lead-main">
                 <div class="card-header-row">
-                  <span class="rubric-pill">{leadProject.badge}</span>
+                  <h3 class="card-title lead-title">{leadProject.title}</h3>
                   <span class="card-date tabular">{leadProject.date}</span>
                 </div>
-                <h3 class="card-title lead-title">{leadProject.title}</h3>
                 <p class="card-summary">{leadProject.summary}</p>
-                <div class="card-bottom">
-                  <span class="card-stack">{leadProject.stack}</span>
-                  <div class="card-links">
-                    {leadProject.links.map((link) => (
-                      <a
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="card-link"
-                      >
-                        {link.label} ↗
-                      </a>
-                    ))}
+                <div class="card-foot">
+                  <div class="card-bottom">
+                    <span class="card-stack">{leadProject.stack}</span>
+                    <div class="card-links">
+                      {leadProject.links.map((link) => (
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="card-link"
+                        >
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div class="lead-metrics" aria-label="Key verified metrics">
+              <div class="lead-metrics" aria-label="Competition placements">
                 <div class="metric-row">
-                  <span class="metric-num tabular">3.5236</span>
-                  <span class="metric-lbl">5-Fold CV Sharpe</span>
+                  <span class="metric-num is-first">1st Place</span>
+                  <span class="metric-lbl">Trading · Aluminium Bot</span>
                 </div>
                 <div class="metric-row">
-                  <span class="metric-num tabular">+9.14%</span>
-                  <span class="metric-lbl">Annualized Return</span>
-                </div>
-                <div class="metric-row">
-                  <span class="metric-num tabular">93.8%</span>
-                  <span class="metric-lbl">H2 170d Win Rate</span>
+                  <span class="metric-num">2nd Place</span>
+                  <span class="metric-lbl">Algo Design · HRT Algo Arena</span>
                 </div>
               </div>
             </article>
           )}
 
           <div class="work-grid">
-            {gridProjects.map((project) => (
-              <article class="card-surface">
+            {gridProjects.map((project, idx) => (
+              <article
+                class="card-surface"
+                data-reveal
+                style={`--reveal-delay: ${Math.min(idx, 3) * 40}ms`}
+              >
                 {project.accent && (
                   <img
                     src={project.accent.src}
@@ -162,21 +169,16 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
                 )}
                 <div>
                   <div class="card-header-row">
-                    {project.isHonour ? (
-                      <span class="rubric-pill">{project.badge}</span>
-                    ) : (
-                      <span class="context-label">{project.badge}</span>
-                    )}
+                    <h3 class="card-title">{project.title}</h3>
                     <span class="card-date tabular">{project.date}</span>
                   </div>
 
-                  <h3 class="card-title">{project.title}</h3>
                   <p class="card-summary">{project.summary}</p>
                 </div>
 
                 <div class="card-foot">
-                  <p class="card-metrics-line tabular">
-                    {project.metrics.join(' · ')}
+                  <p class:list={['card-highlight', { 'is-honour': project.isHonour }]}>
+                    {project.highlight}
                   </p>
 
                   <div class="card-bottom">
@@ -189,7 +191,7 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
                           rel="noopener noreferrer"
                           class="card-link"
                         >
-                          {link.label} ↗
+                          {link.label}
                         </a>
                       ))}
                     </div>
@@ -201,44 +203,34 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
 
           <div class="atlas-link-row">
             <a href="/projects" class="atlas-editorial-link">
-              Browse all 13 projects →
+              Browse all 13 projects
             </a>
           </div>
         </section>
 
-        <!-- SCHEDEL PRAGUE PANORAMA BREAK (10th Piece) -->
-        <div class="panorama-break" aria-hidden="true">
-          <img
-            src="/art/plates/schedel-prague-plate.webp"
-            alt=""
-            class="panorama-img"
-            width="1400"
-            height="554"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-
         <!-- THE ROUTE -->
-        <section id="route" class="page-section route-section" aria-labelledby="route-heading">
+        <section id="route" class="page-section" aria-labelledby="route-heading">
           <div class="section-head">
             <h2 id="route-heading" class="chapter-heading">The Route</h2>
           </div>
 
           <div class="route-timeline" id="route-timeline">
-            <svg class="route-spine" viewBox="0 0 24 600" preserveAspectRatio="none" aria-hidden="true">
-              <line x1="12" y1="0" x2="12" y2="600" stroke="rgba(17, 19, 18, 0.1)" stroke-width="1.5" />
-              <line
-                id="route-ink"
-                x1="12"
-                y1="0"
-                x2="12"
-                y2="600"
-                stroke="#9A2B22"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
-            </svg>
+            <div class="route-spine-track" id="route-spine-track" aria-hidden="true">
+              <svg class="route-spine" id="route-spine-svg" viewBox="0 0 24 600" preserveAspectRatio="none">
+                <line id="route-track-line" x1="12" y1="0" x2="12" y2="600" stroke="rgba(17, 19, 18, 0.11)" stroke-width="1.5" />
+                <line
+                  id="route-ink"
+                  x1="12"
+                  y1="0"
+                  x2="12"
+                  y2="600"
+                  stroke="#9A2B22"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="route-nib" id="route-nib"></span>
+            </div>
 
             <div class="route-stops">
               {ROUTE_STOPS.map((stop) => (
@@ -250,7 +242,7 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
                       class="stop-crest-img"
                       width="120"
                       height="120"
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                     />
                   </div>
@@ -290,16 +282,13 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
           </div>
 
           <div class="honours-split">
-            <div class="card-surface honours-card" role="table" aria-label="Competitions and awards">
+            <ul class="card-surface honours-card honours-list" data-reveal style="--reveal-delay: 0ms" aria-label="Competitions and awards">
               {AWARDS.map((award) => (
-                <div class="honour-row" role="row">
-                  <span
-                    class:list={['honour-place', { 'is-first': award.isFirstPlace }]}
-                    role="cell"
-                  >
+                <li class="honour-row">
+                  <span class:list={['honour-place', { 'is-first': award.isFirstPlace }]}>
                     {award.placement}
                   </span>
-                  <span class="honour-event" role="cell">
+                  <span class="honour-event">
                     {award.event}
                     {award.project && award.repoUrl && (
                       <>
@@ -310,18 +299,18 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
                           rel="noopener noreferrer"
                           class="inline-link"
                         >
-                          {award.project} ↗
+                          {award.project}
                         </a>
                       </>
                     )}
                   </span>
-                  <span class="honour-date tabular" role="cell">{award.date}</span>
-                </div>
+                  <span class="honour-date tabular">{award.date}</span>
+                </li>
               ))}
-            </div>
+            </ul>
 
             <div class="honours-aside">
-              <div class="card-surface ledger-card">
+              <div class="card-surface ledger-card" data-reveal style="--reveal-delay: 45ms">
                 <img
                   src="/art/plates/ortelius-bavaria-plate.webp"
                   alt=""
@@ -334,21 +323,21 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
                 <p class="availability-copy">{PROFILE.availability}</p>
                 <div class="availability-links">
                   <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer" class="card-link">
-                    Connect on LinkedIn ↗
+                    Connect on LinkedIn
                   </a>
                   <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" class="card-link">
-                    GitHub (@pireu2) ↗
+                    GitHub (@pireu2)
                   </a>
                 </div>
               </div>
 
-              <div class="card-surface ledger-card">
+              <div class="card-surface ledger-card" data-reveal style="--reveal-delay: 90ms">
                 <h3 class="ledger-subhead">Verified credentials</h3>
                 <ul class="cert-list">
                   {CERTIFICATIONS.map((cert) => (
                     <li>
                       <a href={cert.url} target="_blank" rel="noopener noreferrer" class="cert-link">
-                        {cert.title} ↗
+                        {cert.title}
                       </a>
                       <span class="cert-meta tabular"> · {cert.issuer}, {cert.date}</span>
                     </li>
@@ -372,10 +361,48 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
 
   /* Hero */
   .hero-section {
-    padding: clamp(2.75rem, 7vh, 6.75rem) 0 clamp(2rem, 4.5vh, 4rem);
+    padding: clamp(2.1rem, 5.2vh, 4.75rem) 0 clamp(2rem, 4.5vh, 3.75rem);
     max-width: 760px;
     margin-inline: auto;
     text-align: center;
+  }
+
+  .hero-arch-wrap {
+    position: relative;
+    display: block;
+    width: 146px;
+    height: 142px;
+    margin: 0 auto 0.9rem;
+  }
+
+  @media (min-width: 640px) {
+    .hero-arch-wrap {
+      width: 170px;
+      height: 164px;
+    }
+  }
+
+  .hero-arch-stone {
+    position: absolute;
+    inset: 14px 12px 0;
+    border-radius: 999px 999px 0 0;
+    border: 1px solid rgba(197, 179, 141, 0.55);
+    border-bottom: 0;
+    background: radial-gradient(circle at 50% 38%, #F1EFEA 0%, #E6E2D8 72%, rgba(230, 226, 216, 0) 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+  }
+
+  .hero-arch-img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+    display: block;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 99%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 99%);
   }
 
   .hero-title {
@@ -436,7 +463,7 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
 
   .lead-metrics {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
     padding-top: 1rem;
     border-top: 1px solid var(--border-subtle);
@@ -483,6 +510,10 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
     line-height: 1.15;
   }
 
+  .metric-num.is-first {
+    color: var(--accent-rubric);
+  }
+
   .metric-lbl {
     font-size: 0.78rem;
     color: var(--ink-muted);
@@ -516,45 +547,30 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
     font-size: 0.94rem;
     font-weight: 600;
     color: var(--ink-primary);
-    text-decoration: none;
-    transition: color 150ms var(--ease-crisp);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 3px;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
   }
 
   .atlas-editorial-link:hover {
     color: var(--accent-rubric);
+    text-decoration-color: var(--accent-rubric);
   }
 
-  /* Schedel Prague Panorama Chapter Break */
-  .panorama-break {
-    width: 100%;
-    max-width: 960px;
-    margin: clamp(2.5rem, 4.5vw, 3.75rem) auto clamp(0.5rem, 1.5vw, 1rem);
-    height: clamp(160px, 19vw, 320px);
-    overflow: hidden;
-    pointer-events: none;
-    mask-image:
-      linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
-    -webkit-mask-image:
-      linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%),
-      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
-    mask-composite: intersect;
-    -webkit-mask-composite: source-in;
+  :global(html.js-motion) [data-reveal] {
+    opacity: 0.15;
+    transform: translateY(8px);
+    transition:
+      opacity 380ms var(--ease-crisp) var(--reveal-delay, 0ms),
+      transform 380ms var(--ease-crisp) var(--reveal-delay, 0ms),
+      border-color 180ms var(--ease-crisp),
+      box-shadow 180ms var(--ease-crisp);
   }
 
-  .panorama-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 45%;
-    mix-blend-mode: multiply;
-    opacity: 0.78;
-    display: block;
-    user-select: none;
-  }
-
-  .route-section {
-    padding-top: clamp(2.25rem, 4vw, 3.25rem);
+  :global(html.js-motion) [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   /* Route Timeline */
@@ -562,18 +578,39 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
     position: relative;
   }
 
-  .route-spine {
+  .route-spine-track {
     position: absolute;
     left: 36px;
-    top: 32px;
-    bottom: 32px;
+    top: 42px;
     width: 24px;
-    height: calc(100% - 64px);
+    height: calc(100% - 84px);
     pointer-events: none;
+    z-index: 1;
+  }
+
+  .route-spine {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .route-nib {
+    position: absolute;
+    left: 50%;
+    top: -3.5px;
+    margin-left: -3.5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: var(--accent-rubric);
+    box-shadow: 0 0 0 3px rgba(154, 43, 34, 0.14);
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 200ms var(--ease-crisp);
   }
 
   @media (min-width: 720px) {
-    .route-spine {
+    .route-spine-track {
       left: 56px;
     }
   }
@@ -619,6 +656,41 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
       width: 120px;
       height: 120px;
     }
+  }
+
+  :global(html.js-motion) .route-stop .stop-crest-img {
+    transform: scale(0.94);
+    opacity: 0.72;
+    filter: saturate(0.75) drop-shadow(0 5px 12px rgba(16, 20, 18, 0.10));
+    transition:
+      transform 360ms var(--ease-crisp),
+      opacity 360ms var(--ease-crisp),
+      filter 360ms var(--ease-crisp);
+  }
+
+  :global(html.js-motion) .route-stop.is-reached .stop-crest-img {
+    transform: scale(1);
+    opacity: 1;
+    filter: saturate(1) drop-shadow(0 8px 18px rgba(16, 20, 18, 0.18));
+  }
+
+  :global(html.js-motion) .route-stop .stop-card {
+    opacity: 0.84;
+    transform: translateY(6px);
+    transition:
+      opacity 360ms var(--ease-crisp),
+      transform 360ms var(--ease-crisp),
+      border-color 220ms var(--ease-crisp),
+      box-shadow 180ms var(--ease-crisp);
+  }
+
+  :global(html.js-motion) .route-stop.is-reached .stop-card {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  :global(html.js-motion) .route-stop.is-current .stop-card {
+    border-color: rgba(154, 43, 34, 0.24);
   }
 
   .stop-card {
@@ -712,6 +784,11 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
     padding: 0.4rem 1.5rem;
   }
 
+  .honours-list {
+    list-style: none;
+    margin: 0;
+  }
+
   .honour-row {
     display: grid;
     grid-template-columns: 1fr;
@@ -752,6 +829,7 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
     text-decoration: underline;
     text-decoration-color: var(--border-strong);
     text-underline-offset: 3px;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
   }
 
   .inline-link:hover {
@@ -788,14 +866,17 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.15rem;
     font-size: 0.9rem;
   }
 
   .cert-link {
+    display: inline-block;
+    padding-block: 6px;
     color: var(--ink-primary);
     font-weight: 500;
     text-decoration: none;
+    transition: color 150ms ease;
   }
 
   .cert-link:hover {
@@ -834,7 +915,7 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
   }
 
   @media (max-width: 600px) {
-    .route-spine {
+    .route-spine-track {
       left: 26px;
     }
 
@@ -864,44 +945,165 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
 </style>
 
 <script>
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    document.documentElement.classList.add('js-motion');
+  }
 
-  // Single rAF-Gated Scroll Choreography (Route Ink)
+  // 0. Scroll-Aware Navbar Avatar Handoff
+  const heroSection = document.getElementById('hero-section');
+  const avatarSlot = document.getElementById('header-avatar-slot');
+
+  if (heroSection && avatarSlot) {
+    const heroObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const heroVisible = entry.isIntersecting && entry.intersectionRatio > 0.15;
+        avatarSlot.classList.toggle('is-hidden-in-hero', heroVisible);
+      },
+      { threshold: [0, 0.15, 0.5] },
+    );
+    heroObserver.observe(heroSection);
+  }
+
+  // 1. One-Shot Editorial Reveals
+  const revealTargets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+  if (!prefersReducedMotion && revealTargets.length > 0) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          el.classList.add('is-visible');
+          io.unobserve(el);
+        }
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -36px 0px' },
+    );
+    for (const el of revealTargets) io.observe(el);
+  }
+
+  // 2. Route Spine Ending at Munich + Flowing Crimson Ink Nib + Crest/Card Sync
   const timeline = document.getElementById('route-timeline');
+  const track = document.getElementById('route-spine-track');
+  const spineSvg = document.getElementById('route-spine-svg') as SVGSVGElement | null;
+  const trackLine = document.getElementById('route-track-line') as SVGLineElement | null;
   const inkLine = document.getElementById('route-ink') as SVGLineElement | null;
+  const nib = document.getElementById('route-nib');
+  const stops = Array.from(document.querySelectorAll<HTMLElement>('.route-stop'));
 
-  if (timeline && inkLine) {
-    const totalLen = 600;
-    inkLine.style.strokeDasharray = `${totalLen}`;
+  if (timeline && track && spineSvg && trackLine && inkLine) {
+    let spanH = 600;
+    let thresholds: number[] = stops.map((_, i) => (stops.length > 1 ? i / (stops.length - 1) : 0));
 
-    if (reduced) {
+    const offsetTopRelativeTo = (node: HTMLElement, container: HTMLElement): number => {
+      let y = 0;
+      let el: HTMLElement | null = node;
+      while (el && el !== container) {
+        y += el.offsetTop;
+        el = el.offsetParent as HTMLElement | null;
+      }
+      return y;
+    };
+
+    const layoutSpine = () => {
+      if (stops.length < 2) return;
+      const centers = stops.map((s) => {
+        const crest = s.querySelector<HTMLElement>('.stop-crest-img') || s;
+        return offsetTopRelativeTo(crest, timeline) + crest.offsetHeight * 0.5;
+      });
+      const startY = centers[0];
+      const endY = centers[centers.length - 1];
+      spanH = Math.max(1, endY - startY);
+      track.style.top = `${startY.toFixed(1)}px`;
+      track.style.height = `${spanH.toFixed(1)}px`;
+      spineSvg.setAttribute('viewBox', `0 0 24 ${spanH.toFixed(1)}`);
+      trackLine.setAttribute('y2', spanH.toFixed(1));
+      inkLine.setAttribute('y2', spanH.toFixed(1));
+      inkLine.style.strokeDasharray = `${spanH.toFixed(2)}`;
+      thresholds = centers.map((cy) => (cy - startY) / spanH);
+    };
+
+    layoutSpine();
+
+    if (prefersReducedMotion) {
       inkLine.style.strokeDashoffset = '0';
+      if (nib) nib.style.opacity = '0';
+      stops.forEach((s, i) => {
+        s.classList.add('is-reached');
+        s.classList.toggle('is-current', i === stops.length - 1);
+      });
+      window.addEventListener('resize', layoutSpine, { passive: true });
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(layoutSpine);
+        ro.observe(timeline);
+      }
     } else {
-      inkLine.style.strokeDashoffset = `${totalLen}`;
-      let queued = false;
+      let targetT = 0;
+      let currentT = 0;
+      let rafId = 0;
 
-      const updateScroll = () => {
-        queued = false;
+      const sampleRoute = () => {
         const vh = window.innerHeight || 900;
-        const routeRect = timeline.getBoundingClientRect();
-
-        const start = vh * 0.78;
-        const routeT = Math.min(1, Math.max(0, (start - routeRect.top) / Math.max(1, routeRect.height * 0.88)));
-
-        inkLine.style.strokeDashoffset = `${(totalLen * (1 - routeT)).toFixed(2)}`;
+        const trackRect = track.getBoundingClientRect();
+        const triggerRatio = window.innerWidth < 720 ? 0.74 : 0.62;
+        targetT = Math.min(1, Math.max(0, (vh * triggerRatio - trackRect.top) / Math.max(1, trackRect.height)));
       };
 
+      const renderRoute = () => {
+        currentT += (targetT - currentT) * 0.14;
+        inkLine.style.strokeDashoffset = `${(spanH * (1 - currentT)).toFixed(2)}`;
+
+        if (nib) {
+          nib.style.transform = `translate3d(0, ${(currentT * spanH).toFixed(2)}px, 0)`;
+          nib.style.opacity = currentT > 0.01 && currentT < 0.992 ? '1' : '0';
+        }
+
+        let latestIdx = -1;
+        for (let i = 0; i < stops.length; i++) {
+          const reached = currentT >= thresholds[i] - 0.04;
+          stops[i].classList.toggle('is-reached', reached);
+          if (reached) latestIdx = i;
+        }
+        for (let i = 0; i < stops.length; i++) {
+          stops[i].classList.toggle('is-current', i === latestIdx);
+        }
+
+        if (Math.abs(targetT - currentT) < 0.001) {
+          rafId = 0;
+        } else {
+          rafId = requestAnimationFrame(renderRoute);
+        }
+      };
+
+      const wakeRoute = () => {
+        sampleRoute();
+        if (!rafId) rafId = requestAnimationFrame(renderRoute);
+      };
+
+      sampleRoute();
+      currentT = targetT;
+      renderRoute();
+
+      window.addEventListener('scroll', wakeRoute, { passive: true });
       window.addEventListener(
-        'scroll',
+        'resize',
         () => {
-          if (!queued) {
-            queued = true;
-            requestAnimationFrame(updateScroll);
-          }
+          layoutSpine();
+          wakeRoute();
         },
         { passive: true },
       );
-      updateScroll();
+
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(() => {
+          layoutSpine();
+          wakeRoute();
+        });
+        ro.observe(timeline);
+      }
     }
   }
 </script>

@@ -18,11 +18,10 @@ export interface FlagshipProject {
   id: string;
   title: string;
   category: ProjectCategory;
-  badge: string;
+  highlight: string;
   isHonour?: boolean;
   date: string;
   summary: string;
-  metrics: string[];
   stack: string;
   featured: boolean;
   lead?: boolean;
@@ -53,7 +52,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: 'hrt-muniquant',
     title: 'HRT × muniQuant: Aluminium Bot & Algo Arena',
     category: 'Quant & Data',
-    badge: '1st Trading · 2nd Algo · HRT × muniQuant',
+    highlight: '1st Place Trading & 2nd Place Algo Design · HRT × muniQuant',
     isHonour: true,
     date: 'Dec 2026',
     featured: true,
@@ -61,7 +60,6 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     accent: { src: '/art/plates/portolan-plate.webp', variant: 'metrics' },
     summary:
       'Causal commodity trading state machine trained on 22 years of hourly aluminium bars and 45,937 news headlines, paired with a synthetic market prediction engine forecasting 10-bar market-adjusted returns via Garman–Klass volatility and Bayesian latent-state inference.',
-    metrics: ['3.5236 CV Sharpe', '+9.14% ann. return', '93.8% H2 win rate'],
     stack: 'Python, NumPy, Pandas, Scikit-learn',
     links: [
       { label: 'Algo Arena', url: 'https://github.com/OnlyChuds/hrt-algo-arena' },
@@ -72,14 +70,13 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: 'chronolux',
     title: 'ChronoLux Digital Twin',
     category: 'Graphics & Systems',
-    badge: 'B.Sc. Thesis · Grade 9.70',
+    highlight: 'B.Sc. Thesis · Grade 9.70',
     isHonour: true,
     date: 'Feb – Jul 2026',
     featured: true,
     accent: { src: '/art/plates/compass-rose-plate.webp', variant: 'tr' },
     summary:
       'DirectX 12 and Unity HDRP texture-space Monte Carlo path tracer simulating 8,760 hourly solar intervals to quantify cumulative Lux-Hour light damage on cultural heritage artifacts.',
-    metrics: ['60 FPS DXR', '8,760 solar hrs', '−97.7% contrast stress'],
     stack: 'Unity HDRP, DirectX 12 / DXR, HLSL, C#',
     links: [{ label: 'Repository', url: 'https://github.com/pireu2/chronolux' }],
   },
@@ -87,28 +84,29 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: 'takt-engine',
     title: 'Takt: Agentic Procurement Engine',
     category: 'Applied AI & Agents',
-    badge: 'OpenAI × CSEE Hackathon · ERP Agents',
+    highlight: 'OpenAI × CSEE Hackathon · ERP Procurement Agents',
     date: 'Dec 2026',
     featured: true,
     accent: { src: '/art/plates/printing-press-plate.webp', variant: 'br' },
     summary:
       'Autonomous procurement agents reconciling ERP exports against multilingual delivery slips and contracts, running 18 deterministic and agentic detectors over SQLite WAL + Hybrid FTS.',
-    metrics: ['18 detectors', '5 languages', 'SQLite WAL + FTS'],
     stack: 'Python, FastAPI, Gemini, Next.js',
-    links: [{ label: 'Repository', url: 'https://github.com/OnlyChuds/takt-engine' }],
+    links: [
+      { label: 'Repository', url: 'https://github.com/OnlyChuds/takt-engine' },
+      { label: 'Video Demo', url: 'https://youtu.be/nV00eMj_3b4' },
+    ],
   },
   {
     id: 'agentic-social-honeypot',
     title: 'Agentic Social Honeypot',
     category: 'Applied AI & Agents',
-    badge: '3rd Place · START Hack Munich',
+    highlight: '3rd Place · START Hack Munich',
     isHonour: true,
     date: 'Nov 2026',
     featured: true,
     accent: { src: '/art/plates/durer-skull-plate.webp', variant: 'tr' },
     summary:
       'Six-agent social-engineering simulation platform with 3-burst multi-provider OSINT, ComfyUI identity fabrication, Playwright QA auditing, and a live SSE Target Intelligence Monitor.',
-    metrics: ['6 agents', '22 channels', 'Qwen3.8-27B · vLLM'],
     stack: 'Python, FastAPI, vLLM, Playwright',
     links: [
       { label: 'Repository', url: 'https://github.com/OnlyChuds/agentic-social-honey-pot' },
@@ -119,13 +117,12 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: 'buildstack',
     title: 'BuildStack',
     category: 'Applied AI & Agents',
-    badge: 'Split Microservices · Hybrid RAG',
+    highlight: 'Split Microservices · Hybrid Search & AI Copilot',
     date: 'Aug – Sep 2026',
     featured: true,
     accent: { src: '/art/plates/astrolabe-plate.webp', variant: 'tr' },
     summary:
       'AI Solution Architect for building materials combining split Node.js/FastAPI microservices, 3-tier LangGraph agents, deterministic DIN/EN calculators, and local pgvector + FastEmbed ONNX hybrid search.',
-    metrics: ['~5 ms ONNX embed', '3-tier LangGraph', 'AWS EC2 + Docker'],
     stack: 'Next.js 16, FastAPI, LangGraph, pgvector',
     links: [
       { label: 'Live App', url: 'https://buildstack-delta.vercel.app' },
@@ -136,13 +133,12 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: 'megagis',
     title: 'Megagis — Topography & GIS',
     category: 'Full-Stack & GIS',
-    badge: 'Shipped Client Platform · GIS & Cadastral',
+    highlight: 'Shipped Client Platform · megagis.ro',
     date: 'Nov 2025 – Dec 2026',
     featured: false,
     accent: { src: '/art/plates/blaeu-transylvania-plate.webp', variant: 'tr' },
     summary:
       'Official bilingual (RO/EN) production platform for SC MEGAGIS SRL showcasing precision cadastral engineering, GIS mapping, and green space registries.',
-    metrics: ['Bilingual RO / EN', 'SMTP Lead Pipeline', 'Playwright E2E'],
     stack: 'Next.js 16, React 19, TypeScript, Tailwind v4',
     links: [
       { label: 'Live Site', url: 'https://megagis.ro' },
@@ -153,14 +149,13 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: 'spotyfire',
     title: 'Spotyfire',
     category: 'Full-Stack & GIS',
-    badge: '1st Place · Polihack v.18',
+    highlight: '1st Place · Polihack v.18',
     isHonour: true,
     date: 'Dec 2025 – Mar 2026',
     featured: false,
     accent: { src: '/art/plates/portolan-plate.webp', variant: 'tr' },
     summary:
       'AI disaster response and property platform fusing Sentinel-1 SAR satellite change detection via Google Earth Engine, PostGIS parcel geometry, and automated insurance claim PDFs.',
-    metrics: ['Sentinel-1 SAR', 'PostGIS', 'Auto claim PDFs'],
     stack: 'FastAPI, PostGIS, Google Earth Engine, Next.js 16',
     links: [
       { label: 'Live App', url: 'https://spotyfire-frontend.vercel.app/' },
@@ -171,13 +166,12 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     id: 'siren-net',
     title: 'Siren-Net',
     category: 'Applied AI & Agents',
-    badge: 'Local GPU Inference · Multi-Modal',
+    highlight: 'Local GPU Multi-Modal Platform',
     date: 'Feb – Jun 2025',
     featured: false,
     accent: { src: '/art/plates/foundry-plate.webp', variant: 'br' },
     summary:
       'Multi-modal AI social agent platform built with a Go priority-queue scheduler multiplexing DeepSeek R1-7B via Ollama and ComfyUI/Stable Diffusion character pipelines.',
-    metrics: ['< 2s GPU gen', 'Go priority queue', 'IP-Adapters'],
     stack: 'Go (Gin), React 18, Ollama, ComfyUI',
     links: [{ label: 'Repository', url: 'https://github.com/pireu2/siren-net' }],
   },

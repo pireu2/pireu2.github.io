@@ -11,7 +11,21 @@ const { active = 'home' } = Astro.props;
 <header class="site-header">
   <div class="folio-container header-inner">
     <a href="/" class="brand-mark" aria-label="Sebastian Duică — Home">
-      <span class="brand-monogram font-blackletter" aria-hidden="true">S</span>
+      <span
+        id="header-avatar-slot"
+        class:list={['brand-avatar-slot', { 'is-hidden-in-hero': active === 'home' }]}
+      >
+        <img
+          src="/art/avatar.webp"
+          alt=""
+          aria-hidden="true"
+          class="brand-avatar"
+          width="32"
+          height="32"
+          loading="eager"
+          decoding="async"
+        />
+      </span>
       <span class="brand-name">{PROFILE.name}</span>
     </a>
 
@@ -26,7 +40,7 @@ const { active = 'home' } = Astro.props;
         rel="noopener noreferrer"
         class="nav-link nav-ext"
       >
-        GitHub ↗
+        GitHub
       </a>
       <a
         href={PROFILE.links.linkedin}
@@ -34,7 +48,7 @@ const { active = 'home' } = Astro.props;
         rel="noopener noreferrer"
         class="nav-link nav-ext"
       >
-        LinkedIn ↗
+        LinkedIn
       </a>
     </nav>
   </div>
@@ -70,10 +84,50 @@ const { active = 'home' } = Astro.props;
     color: var(--ink-primary);
   }
 
-  .brand-monogram {
-    font-size: 1.55rem;
-    line-height: 1;
-    color: var(--accent-rubric);
+  .brand-avatar-slot {
+    display: inline-flex;
+    align-items: center;
+    width: 32px;
+    margin-right: 0.1rem;
+    opacity: 1;
+    transform: scale(1);
+    overflow: hidden;
+    flex-shrink: 0;
+    transition:
+      width 200ms var(--ease-crisp),
+      margin-right 200ms var(--ease-crisp),
+      opacity 180ms ease,
+      transform 200ms var(--ease-crisp);
+  }
+
+  .brand-avatar-slot.is-hidden-in-hero {
+    width: 0;
+    margin-right: -0.45rem;
+    opacity: 0;
+    transform: scale(0.82);
+  }
+
+  @media (min-width: 640px) {
+    .brand-avatar-slot.is-hidden-in-hero {
+      margin-right: -0.6rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand-avatar-slot {
+      transition: none;
+    }
+  }
+
+  .brand-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-pill);
+    object-fit: cover;
+    object-position: 50% 22%;
+    flex-shrink: 0;
+    background-color: var(--surface-subtle);
+    box-shadow: 0 0 0 1px rgba(17, 19, 18, 0.14);
   }
 
   .brand-name {
@@ -99,7 +153,7 @@ const { active = 'home' } = Astro.props;
     text-decoration: none;
     color: var(--ink-body);
     border-radius: var(--radius-sm);
-    transition: color 150ms var(--ease-crisp), background-color 150ms var(--ease-crisp);
+    transition: color 150ms ease, background-color 150ms ease;
   }
 
   @media (min-width: 640px) {

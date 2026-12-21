@@ -87,6 +87,7 @@
 
 <style>
   .atlas-bg-layer {
+    contain: layout paint style;
     mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 110px), transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 110px), transparent 100%);
   }
@@ -98,7 +99,11 @@
     height: auto;
     mix-blend-mode: multiply;
     user-select: none;
-    will-change: transform;
+    animation-play-state: paused !important;
+  }
+
+  .bg-plate.is-in-view {
+    animation-play-state: running !important;
   }
 
   @keyframes dialSpinCW {
@@ -359,7 +364,24 @@
   @media (prefers-reduced-motion: reduce) {
     .bg-plate {
       animation: none !important;
-      will-change: auto;
     }
   }
 </style>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    const plates = document.querySelectorAll<HTMLElement>('.bg-plate');
+    if (plates.length > 0 && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+          }
+        },
+        { rootMargin: '120px 0px' },
+      );
+      for (const p of plates) io.observe(p);
+    }
+  }
+</script>

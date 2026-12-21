@@ -2,7 +2,7 @@
 import { PROFILE } from '../data/profile';
 
 interface Props {
-  active?: 'home' | 'projects';
+  active?: 'home' | 'projects' | 'personal';
 }
 
 const { active = 'home' } = Astro.props;
@@ -33,6 +33,7 @@ const { active = 'home' } = Astro.props;
       <a href="/#work" class="nav-link">Work</a>
       <a href="/#route" class="nav-link">Route</a>
       <a href="/projects" class:list={['nav-link', { 'is-active': active === 'projects' }]}>Projects</a>
+      <a href="/personal" class:list={['nav-link', { 'is-active': active === 'personal' }]}>Personal</a>
       <span class="nav-sep" aria-hidden="true"></span>
       <a
         href={PROFILE.links.github}
@@ -62,9 +63,9 @@ const { active = 'home' } = Astro.props;
     height: 64px;
     display: flex;
     align-items: center;
-    background-color: rgba(250, 250, 248, 0.90);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    background-color: rgba(250, 250, 248, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -105,6 +106,39 @@ const { active = 'home' } = Astro.props;
     margin-right: -0.45rem;
     opacity: 0;
     transform: scale(0.82);
+  }
+
+  @media (max-width: 440px) {
+    .brand-mark {
+      gap: 0.35rem;
+    }
+
+    .brand-avatar-slot {
+      width: 26px;
+      margin-right: 0;
+    }
+
+    .brand-avatar-slot.is-hidden-in-hero {
+      margin-right: -0.35rem;
+    }
+
+    .brand-avatar {
+      width: 26px;
+      height: 26px;
+    }
+
+    .brand-name {
+      font-size: 0.82rem;
+    }
+
+    .site-nav {
+      gap: 0.08rem;
+    }
+
+    .nav-link {
+      padding: 0 0.24rem;
+      font-size: 0.77rem;
+    }
   }
 
   @media (min-width: 640px) {
@@ -154,6 +188,39 @@ const { active = 'home' } = Astro.props;
     color: var(--ink-body);
     border-radius: var(--radius-sm);
     transition: color 150ms ease, background-color 150ms ease;
+  }
+
+  @media (max-width: 440px) {
+    .brand-mark {
+      gap: 0.35rem;
+    }
+
+    .brand-avatar-slot {
+      width: 26px;
+      margin-right: 0;
+    }
+
+    .brand-avatar-slot.is-hidden-in-hero {
+      margin-right: -0.35rem;
+    }
+
+    .brand-avatar {
+      width: 26px;
+      height: 26px;
+    }
+
+    .brand-name {
+      font-size: 0.82rem;
+    }
+
+    .site-nav {
+      gap: 0.08rem;
+    }
+
+    .nav-link {
+      padding: 0 0.24rem;
+      font-size: 0.77rem;
+    }
   }
 
   @media (min-width: 640px) {

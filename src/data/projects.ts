@@ -131,7 +131,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
   {
     id: 'megagis',
-    title: 'Megagis — Topography & GIS',
+    title: 'Megagis: Topography & GIS',
     category: 'Full-Stack & GIS',
     highlight: 'Shipped Client Platform · megagis.ro',
     date: 'Nov 2025 – Dec 2026',

@@ -1,0 +1,465 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import SkyFooter from '../components/SkyFooter.astro';
+import ArchivalBackground from '../components/ArchivalBackground.astro';
+import { MotoGallery } from '../components/PersonalShowcase';
+import { BODYBUILDING_DATA, GAMING_DATA, MOTO_DATA } from '../data/personal';
+---
+
+<BaseLayout
+  title="Personal — Sebastian Duică"
+  description="Outside of work and university: motorcycling on a CFMoto 450SR, bodybuilding, and favorite RPG & grand strategy games."
+>
+  <div class="page-shell">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <Header active="personal" />
+
+    <div class="content-wrap">
+      <ArchivalBackground />
+
+      <main id="main-content" class="folio-container personal-main">
+        <div class="personal-intro">
+          <h1 class="personal-title font-blackletter">Personal</h1>
+          <p class="personal-lead">
+            Outside of work and university: riding, training, and a handful of games I keep coming back to.
+          </p>
+        </div>
+
+        <!-- I. MOTORCYCLING (Editorial Split + Filmstrip + Inline Video) -->
+        <section class="personal-section moto-spread" aria-labelledby="moto-heading">
+          <MotoGallery
+            client:load
+            photos={MOTO_DATA.photos}
+            videoId={MOTO_DATA.videoId}
+            videoThumb={MOTO_DATA.videoThumb}
+          />
+
+          <div class="moto-copy">
+            <h2 id="moto-heading" class="chapter-heading">{MOTO_DATA.title}</h2>
+            <p class="personal-kicker">{MOTO_DATA.bike}</p>
+            <p class="personal-body">{MOTO_DATA.summary}</p>
+          </div>
+        </section>
+
+        <!-- II. BODYBUILDING (Asymmetric Split + Staggered Diptych) -->
+        <section class="personal-section gym-section" aria-labelledby="gym-heading">
+          <div class="gym-copy">
+            <h2 id="gym-heading" class="chapter-heading">{BODYBUILDING_DATA.title}</h2>
+            <p class="personal-body gym-body">{BODYBUILDING_DATA.summary}</p>
+          </div>
+
+          <div class="gym-grid">
+            {BODYBUILDING_DATA.photos.map((photo, i) => (
+              <figure class={`gym-tile ${i === 1 ? 'is-staggered' : ''}`}>
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  class="gym-img"
+                  width="960"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <!-- III. GAMING (4-Up Borderless Cover Shelf) -->
+        <section class="personal-section gaming-section" aria-labelledby="gaming-heading">
+          <div class="gaming-head">
+            <div>
+              <h2 id="gaming-heading" class="chapter-heading">{GAMING_DATA.title}</h2>
+              <p class="gaming-intro">{GAMING_DATA.intro}</p>
+            </div>
+
+            <a
+              href={GAMING_DATA.steamUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+            >
+              {GAMING_DATA.steamLabel}
+            </a>
+          </div>
+
+          <div class="game-shelf">
+            {GAMING_DATA.games.map((game) => (
+              <a
+                href={game.steamUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="game-card"
+              >
+                <div class="game-cover-box">
+                  <img
+                    src={game.cover}
+                    alt={`${game.title} cover art`}
+                    class="game-cover"
+                    width="400"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="game-meta">
+                  <h3 class="game-title">{game.title}</h3>
+                  <p class="game-genre">{game.genre}</p>
+                  <p class="game-note">{game.note}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <SkyFooter />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .content-wrap {
+    position: relative;
+  }
+
+  .personal-main {
+    padding-top: clamp(2.75rem, 5.5vw, 4.25rem);
+  }
+
+  .personal-intro {
+    max-width: 660px;
+    margin-bottom: 2.25rem;
+  }
+
+  .personal-title {
+    font-size: var(--text-display);
+    line-height: 1.04;
+    margin: 0 0 0.75rem;
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  .personal-lead {
+    margin: 0;
+    font-size: var(--text-lead);
+    color: var(--ink-body);
+    text-wrap: pretty;
+  }
+
+  .personal-section {
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .personal-section .chapter-heading {
+    text-wrap: balance;
+  }
+
+  .personal-kicker {
+    margin: 0.45rem 0 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-rubric);
+  }
+
+  .personal-body {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.62;
+    color: var(--ink-body);
+    text-wrap: pretty;
+  }
+
+  .gym-body {
+    margin-top: 0.85rem;
+  }
+
+  /* I. Motorcycling Editorial Split + Filmstrip */
+  .moto-spread {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 860px) {
+    .moto-spread {
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .moto-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .moto-stage {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--accent-obsidian);
+    box-shadow: 0 12px 30px -12px rgba(16, 20, 18, 0.22);
+    aspect-ratio: 16 / 10;
+  }
+
+  .moto-stage-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .moto-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .moto-slide.is-prev {
+    opacity: 1;
+    z-index: 1;
+  }
+
+  .moto-slide.is-active {
+    opacity: 1;
+    z-index: 2;
+    transition: opacity 300ms var(--ease-crisp);
+  }
+
+  .moto-iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .moto-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .moto-thumb {
+    position: relative;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background-color: var(--surface-subtle);
+    opacity: 0.56;
+    box-shadow: 0 4px 12px -6px rgba(16, 20, 18, 0.18);
+    transition: opacity 150ms ease, transform 150ms var(--ease-crisp);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .moto-thumb:hover {
+      opacity: 0.88;
+    }
+  }
+
+  .moto-thumb.is-active {
+    opacity: 1;
+    box-shadow: 0 8px 18px -6px rgba(16, 20, 18, 0.28);
+  }
+
+  .moto-thumb:active {
+    transform: scale(0.97);
+  }
+
+  .moto-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .moto-play-badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 2px;
+    background-color: rgba(17, 19, 18, 0.78);
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  }
+
+  /* II. Bodybuilding Asymmetric Split + Diptych */
+  .gym-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+    padding-top: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  @media (min-width: 860px) {
+    .gym-section {
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .gym-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .gym-tile {
+    margin: 0;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--accent-obsidian);
+    box-shadow: 0 12px 30px -12px rgba(16, 20, 18, 0.22);
+  }
+
+  @media (min-width: 860px) {
+    .gym-tile.is-staggered {
+      margin-top: 1.35rem;
+    }
+  }
+
+  .gym-img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+    display: block;
+  }
+
+  /* III. Gaming Borderless Cover Shelf */
+  .gaming-section {
+    padding-top: clamp(3.5rem, 6.5vw, 5.25rem);
+  }
+
+  .gaming-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 1.65rem;
+  }
+
+  .gaming-intro {
+    margin: 0.45rem 0 0;
+    max-width: 58ch;
+    font-size: 0.96rem;
+    color: var(--ink-body);
+    text-wrap: pretty;
+  }
+
+  .game-shelf {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (min-width: 860px) {
+    .game-shelf {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  .game-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .game-cover-box {
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--accent-obsidian);
+    box-shadow: 0 10px 24px -10px rgba(16, 20, 18, 0.22);
+    transition: transform 150ms var(--ease-crisp), box-shadow 180ms var(--ease-crisp);
+  }
+
+  .game-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    transition: transform 220ms var(--ease-crisp);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .game-card:hover .game-cover-box {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -10px rgba(16, 20, 18, 0.30);
+    }
+
+    .game-card:hover .game-cover {
+      transform: scale(1.02);
+    }
+
+    .game-card:hover .game-title {
+      color: var(--accent-rubric);
+    }
+  }
+
+  .game-card:active .game-cover-box {
+    transform: scale(0.985);
+  }
+
+  .game-meta {
+    padding: 0.75rem 0.1rem 0;
+  }
+
+  .game-title {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink-primary);
+    text-wrap: balance;
+    transition: color 150ms ease;
+  }
+
+  .game-genre {
+    margin: 0.15rem 0 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .game-note {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.48;
+    color: var(--ink-body);
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .moto-slide,
+    .moto-thumb,
+    .game-cover,
+    .game-cover-box {
+      transition: none;
+    }
+  }
+</style>

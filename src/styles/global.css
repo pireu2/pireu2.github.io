@@ -29,17 +29,14 @@ body {
   color: var(--ink-primary);
 }
 
-/* Archival cotton-rag paper tooth across entire canvas */
+/* Archival cotton-rag paper tooth across entire canvas (pre-baked onto #FAFAF8) */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   background-image: url('/art/paper-tooth.webp');
-  background-size: 640px 640px;
+  background-size: 512px 512px;
   background-repeat: repeat;
-  filter: saturate(45%) contrast(1.08);
-  mix-blend-mode: multiply;
-  opacity: 0.24;
   pointer-events: none;
   z-index: 0;
 }

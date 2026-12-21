@@ -116,7 +116,7 @@ export const ROUTE_STOPS: RouteStop[] = [
         org: 'Apple · Wireless Technologies & Ecosystems',
         dates: 'Dec 2026 – Present',
         detail:
-          'Wireless Data Science team — building software engineering systems, data pipelines, agentic workflows, and applied ML for wireless data analytics.',
+          'Wireless Data Science team. Building software engineering systems, data pipelines, agentic workflows, and applied ML for wireless data analytics.',
       },
       {
         role: 'M.Sc. Data Engineering & Analytics',

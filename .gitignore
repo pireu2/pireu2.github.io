@@ -30,3 +30,8 @@ docs/knowledge-base/
 docs/design/asset-library/
 docs/design/explore-2026-12-20/
 docs/design/bg-templates/
+
+# LaTeX build artifacts
+cv/*.aux
+cv/*.log
+cv/*.out

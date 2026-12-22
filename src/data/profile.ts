@@ -42,6 +42,7 @@ export const PROFILE = {
     github: 'https://github.com/pireu2',
     org: 'https://github.com/OnlyChuds',
     linkedin: 'https://www.linkedin.com/in/duica-sebastian/',
+    cv: '/Sebastian-Duica-CV.pdf',
   },
 } as const;
 

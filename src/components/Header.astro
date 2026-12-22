@@ -30,10 +30,10 @@ const { active = 'none' } = Astro.props;
     </a>
 
     <nav class="site-nav" aria-label="Primary">
-      <a href="/#work" class="nav-link">Work</a>
-      <a href="/#route" class="nav-link">Route</a>
-      <a href="/projects/" class:list={['nav-link', { 'is-active': active === 'projects' }]} aria-current={active === 'projects' ? 'page' : undefined}>Projects</a>
-      <a href="/personal/" class:list={['nav-link', { 'is-active': active === 'personal' }]} aria-current={active === 'personal' ? 'page' : undefined}>Personal</a>
+      <a href="/#work" class="nav-link nav-internal">Work</a>
+      <a href="/#route" class="nav-link nav-internal">Route</a>
+      <a href="/projects/" class:list={['nav-link', 'nav-internal', { 'is-active': active === 'projects' }]} aria-current={active === 'projects' ? 'page' : undefined}>Projects</a>
+      <a href="/personal/" class:list={['nav-link', 'nav-internal', { 'is-active': active === 'personal' }]} aria-current={active === 'personal' ? 'page' : undefined}>Personal</a>
       <span class="nav-sep" aria-hidden="true"></span>
       <a
         href={PROFILE.links.github}
@@ -230,11 +230,20 @@ const { active = 'none' } = Astro.props;
   }
 
   .nav-sep,
-  .nav-ext {
+  .nav-internal {
     display: none;
   }
 
+  .nav-ext {
+    display: inline-flex;
+    color: var(--ink-body);
+  }
+
   @media (min-width: 768px) {
+    .nav-internal {
+      display: inline-flex;
+    }
+
     .nav-sep {
       display: block;
       width: 1px;
@@ -244,7 +253,6 @@ const { active = 'none' } = Astro.props;
     }
 
     .nav-ext {
-      display: inline-flex;
       color: var(--ink-muted);
     }
   }

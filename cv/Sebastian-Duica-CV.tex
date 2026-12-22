@@ -1,0 +1,167 @@
+\documentclass[letterpaper,10pt]{article}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{soul}
+\input{glyphtounicode}
+\usepackage[margin=0.4in]{geometry}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\linespread{1.03}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-2pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-3pt}]
+
+% Ensure that generated pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+\newcommand{\subheadingtitlevspace}{
+\vspace{-1pt}
+}
+
+% Resume Item
+\newcommand{\resumeItem}[1]{
+  \item{
+    {#1 \vspace{-2.5pt}}
+  }
+}
+
+% Titles
+\newcommand{\titleItem}[1]{
+  \textbf{#1}
+}
+
+% Resume Subheading
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-4.5pt}
+}
+
+% Resume Project Heading
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
+    #1 & \textit{#2} \\
+  \end{tabular*}\vspace{-5pt}
+}
+
+% Resume Subheading List
+\newcommand{\resumeSubHeadingListStart}{\subheadingtitlevspace\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+% Resume Item List
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-4pt}}
+
+\begin{document}
+
+\begin{flushleft}
+    \textbf{\huge Sebastian Duică} \\
+    \vspace{3pt}
+    {\small \textit{Munich, Germany} $|$ \textit{+49 176 390 924 66} $|$ \href{mailto:sebi.duica@gmail.com}{\textit{sebi.duica@gmail.com}} $|$ \href{https://pireu2.github.io/}{\textit{pireu2.github.io}} $|$ \href{https://www.linkedin.com/in/duica-sebastian/}{\textit{linkedin.com/in/duica-sebastian}} $|$ \href{https://github.com/pireu2}{\textit{github.com/pireu2}}} \\
+    \vspace{-4pt}
+\end{flushleft}
+
+\section{Education}
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\titleItem{Technical University of Munich} -- M.Sc. Data Engineering \& Analytics}{Oct 2026 -- Jul 2028}
+\resumeProjectHeading
+{\titleItem{Technical University of Cluj-Napoca} -- B.Eng. Computer Science}{Oct 2022 -- Jul 2026}
+\resumeItemListStart
+\resumeItem{\textit{GPA: 9.06 / 10.0 $|$ Diploma Thesis: 9.70 / 10.0}}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Experience}
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\titleItem{Apple} -- Software Engineer Intern $|$ \emph{Munich, Germany}}{Dec 2026 -- Present}
+\resumeItemListStart
+\resumeItem{Working on the \textbf{Wireless Technologies \& Ecosystems (WTE)} Wireless Data Science team, building software and data pipelines for large-scale cellular analytics.}
+\resumeItem{Designing \textbf{agentic workflows} and applied \textbf{machine learning} models to automate data collection, anomaly detection, and wireless performance analytics.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\titleItem{Ernst \& Young} -- Full Stack Software Engineer $|$ \emph{Cluj-Napoca, Romania}}{Jul 2025 -- Oct 2026}
+\resumeItemListStart
+\resumeItem{Engineered scalable full-stack enterprise web applications using \textbf{C\#, .NET Core, React, and TypeScript}, building dynamic scoring modules, snapshot metrics, and configurable client landing pages that automated workflows for \textbf{100+} enterprise accounts.}
+\resumeItem{Built and integrated an internal AI assistant and secure \textbf{agentic pipelines} using \textbf{Python, TypeScript, and RESTful APIs}, implementing LLM workflows, dynamic follow-ups, multi-turn entity tracking, and live currency conversions while preserving client financial data privacy.}
+\resumeItem{Optimized SQL data access architecture using \textbf{Entity Framework Core} and custom database views, accelerating financial analytics queries and compressing EF database migrations to significantly cut build and deployment times.}
+\resumeItem{Maintained high code quality and production stability across enterprise releases through automated testing, peer code reviews on \textbf{Git}, and cross-functional architectural problem-solving.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Projects}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\titleItem{\href{https://github.com/OnlyChuds/agentic-social-honey-pot}{\textit{Agentic Social Honeypot}}} $|$ \emph{Python, FastAPI, Next.js, TypeScript, vLLM, SQLite}}{Nov 2026}
+\resumeItemListStart
+\resumeItem{Won \textbf{3\textsuperscript{rd} Place at START Hack Munich 2026} by building an autonomous multi-agent social-engineering simulation platform powered by self-hosted \textbf{vLLM} models and a deterministic \textbf{Python} orchestrator.}
+\resumeItem{Coordinated \textbf{6 specialized AI agents} for automated target research, persona modeling, and multi-channel simulations, backed by a live \textbf{FastAPI + Next.js} monitoring dashboard and persistent \textbf{SQLite} state recovery.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\titleItem{\href{https://github.com/pireu2/chronolux}{\textit{ChronoLux}}} $|$ \emph{DirectX 12 (DXR), HLSL, C\#, GPU Ray Tracing}}{Jul 2026}
+\resumeItemListStart
+\resumeItem{Built a real-time \textbf{GPU ray tracing} simulation engine in \textbf{DirectX 12 and HLSL} as a B.Eng. diploma thesis (\textbf{9.70/10.0}), computing physical light transport directly onto 3D surfaces.}
+\resumeItem{Implemented \textbf{Monte Carlo path tracing} with an atmospheric sky model and asynchronous GPU readbacks, achieving \textbf{60 FPS} real-time simulation on RTX hardware.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\titleItem{\href{https://github.com/pireu2/spotyfire}{\textit{Spotyfire}}} $|$ \emph{Python, PyTorch, FastAPI, Next.js, LLMs, Satellite Data}}{Jan 2026}
+\resumeItemListStart
+\resumeItem{Won \textbf{1\textsuperscript{st} Place} at a regional hackathon (advancing to national finals) with an automated disaster damage assessment platform powered by \textbf{PyTorch} and satellite radar imagery.}
+\resumeItem{Built a \textbf{Next.js + FastAPI} web app integrating \textbf{Google Earth Engine} and LLM workflows to generate localized damage reports and structured insurance claims in real time.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section{Awards \& Competitions}
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\titleItem{START Hack Munich 2026 $|$ 3\textsuperscript{rd} Place} $|$ \emph{START Munich}}{Nov 2026}
+\resumeProjectHeading
+{\titleItem{Polihack v.18 $|$ 1\textsuperscript{st} Place} $|$ \emph{OSUT Cluj}}{Dec 2025}
+\resumeProjectHeading
+{\titleItem{Coderun Hackathon $|$ 1\textsuperscript{st} Place (2024), 2\textsuperscript{nd} Place (2023)} $|$ \emph{BEST Cluj-Napoca}}{Dec 2023 -- 2024}
+\resumeProjectHeading
+{\titleItem{HackKMKv6 $|$ 2\textsuperscript{nd} Place} $|$ \emph{Kolozsvári Műszakis Klub}}{Apr 2024}
+\resumeSubHeadingListEnd
+
+\section{Leadership \& Volunteering}
+\resumeSubHeadingListStart
+\resumeProjectHeading
+{\titleItem{OSUT Cluj} -- IT Service Co-Lead $|$ \emph{Python, Linux, Web Development, Git, Infrastructure}}{Sep 2023 -- Jun 2026}
+\resumeItemListStart
+\resumeItem{Directed IT infrastructure across 4 organizational websites and developed an automated coding challenge platform with VM-based algorithmic grading in \textbf{Python and Linux} for 30+ concurrent participants.}
+\resumeItem{Organized large-scale tech events (150+ participants) and upskilled 50+ university students by leading hands-on training workshops on full-stack web development and Git version control.}
+\resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\end{document}

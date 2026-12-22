@@ -6,6 +6,7 @@
 - Home & Experience: https://pireu2.github.io/
 - Engineering Projects (13 public builds): https://pireu2.github.io/projects/
 - Personal (Motorcycling, Bodybuilding, Gaming): https://pireu2.github.io/personal/
+- CV (PDF): https://pireu2.github.io/Sebastian-Duica-CV.pdf
 
 ## Profiles
 - GitHub: https://github.com/pireu2

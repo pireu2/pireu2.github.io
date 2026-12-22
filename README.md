@@ -7,21 +7,16 @@ Personal website and engineering portfolio of **Sebastian Duică**, Software Eng
 - **Live Site:** [https://pireu2.github.io/](https://pireu2.github.io/)
 - **Projects:** [https://pireu2.github.io/projects/](https://pireu2.github.io/projects/)
 - **Personal:** [https://pireu2.github.io/personal/](https://pireu2.github.io/personal/)
+- **CV:** [Sebastian-Duica-CV.pdf](https://pireu2.github.io/Sebastian-Duica-CV.pdf)
 - **LinkedIn:** [https://www.linkedin.com/in/duica-sebastian/](https://www.linkedin.com/in/duica-sebastian/)
 
-## Routes
+## Routes & Stack
 
-| Route | Purpose |
-| --- | --- |
-| [`/`](https://pireu2.github.io/) | Hero, Selected Work (2x2 + lead card), The Route timeline across Târgoviște, Cluj-Napoca, and Munich, and Honours & Credentials |
-| [`/projects/`](https://pireu2.github.io/projects/) | Filterable atlas of 13 public builds across Quant & Data, Applied AI & Agents, Full-Stack & GIS, and Graphics & Systems |
-| [`/personal/`](https://pireu2.github.io/personal/) | Motorcycling gallery with inline onboard footage, bodybuilding diptych, and favorite RPG & grand strategy games |
-| `/404.html` | Custom `noindex, nofollow` fallback page |
-
-## Stack & SEO
-
-- **UI & Motion:** Astro 7 static islands + React 19 (`ProjectAtlas`, `MotoGallery`), WebGL2 depth-map parallax footer (`src/lib/depth.ts`), and archival engraving layers.
-- **Search & Discovery:** Canonical URLs, `hreflang`, Open Graph + `og:image`, Schema.org JSON-LD (`Person`, `ProfilePage`, `CollectionPage`, `SoftwareSourceCode`, `VideoObject`), priority-weighted XML sitemap, and [`public/llms.txt`](./public/llms.txt).
+- [`/`](https://pireu2.github.io/) (`src/pages/index.astro`): Hero, Selected Work (2x2 + lead card), The Route timeline across Târgoviște, Cluj-Napoca, and Munich, and Honours & Credentials.
+- [`/projects/`](https://pireu2.github.io/projects/) (`src/pages/projects.astro`): Filterable atlas of 13 public builds across Quant & Data, Applied AI & Agents, Full-Stack & GIS, and Graphics & Systems.
+- [`/personal/`](https://pireu2.github.io/personal/) (`src/pages/personal.astro`): Motorcycling gallery with inline onboard footage, bodybuilding diptych, and favorite RPG & grand strategy games.
+- `/404.html` (`src/pages/404.astro`): Custom `noindex, nofollow` fallback page.
+- **Stack & SEO:** Astro 7 static islands + React 19 (`ProjectAtlas`, `MotoGallery`), WebGL2 depth-map parallax footer (`src/lib/depth.ts`), archival engravings layer, Schema.org JSON-LD (`Person`, `ProfilePage`, `CollectionPage`, `SoftwareSourceCode`, `VideoObject`), priority-weighted XML sitemap, and [`public/llms.txt`](./public/llms.txt).
 
 ## Development
 

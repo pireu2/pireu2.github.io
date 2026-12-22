@@ -1,0 +1,21 @@
+{
+  "name": "Sebastian Duică",
+  "short_name": "Sebastian Duică",
+  "description": "Personal website and engineering portfolio of Sebastian Duică (Duica) — Software Engineer Intern at Apple and M.Sc. student at TUM in Munich.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FAFAF8",
+  "theme_color": "#FAFAF8",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

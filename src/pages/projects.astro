@@ -4,11 +4,60 @@ import Header from '../components/Header.astro';
 import SkyFooter from '../components/SkyFooter.astro';
 import ArchivalBackground from '../components/ArchivalBackground.astro';
 import ProjectAtlas from '../components/ProjectAtlas';
+import { FLAGSHIP_PROJECTS, SUPPORTING_PROJECTS } from '../data/projects';
+
+const allProjects = [...FLAGSHIP_PROJECTS, ...SUPPORTING_PROJECTS];
+const projectsJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': 'https://pireu2.github.io/projects/#collection',
+      url: 'https://pireu2.github.io/projects/',
+      name: 'Projects — Sebastian Duică',
+      description:
+        '13 public engineering projects by Sebastian Duică (Duica) across quantitative research, multi-agent AI, full-stack GIS platforms, and DirectX 12 graphics.',
+      isPartOf: { '@id': 'https://pireu2.github.io/#website' },
+      mainEntity: { '@id': 'https://pireu2.github.io/projects/#list' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pireu2.github.io/' },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://pireu2.github.io/projects/' },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      '@id': 'https://pireu2.github.io/projects/#list',
+      numberOfItems: allProjects.length,
+      itemListElement: allProjects.map((project, index) => {
+        const repo = project.links.find((l) => l.url.includes('github.com'))?.url ?? project.links[0]?.url;
+        return {
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'SoftwareSourceCode',
+            name: project.title,
+            description: project.summary,
+            applicationCategory: project.category,
+            programmingLanguage: project.stack.split(',').map((s) => s.trim()),
+            codeRepository: repo,
+            url: project.links[0]?.url ?? repo,
+            author: { '@id': 'https://pireu2.github.io/#person' },
+          },
+        };
+      }),
+    },
+  ],
+};
 ---
 
 <BaseLayout
-  title="Atlas of Works — Sebastian Duică"
-  description="Engineering portfolio of 13 public builds by Sebastian Duică across quantitative research, multi-agent AI, full-stack GIS platforms, and DirectX 12 / OpenGL graphics."
+  title="Projects — Sebastian Duică"
+  description="13 public engineering projects by Sebastian Duică (Duica) across quantitative research, multi-agent AI, full-stack GIS platforms, and DirectX 12 graphics."
+  ogImageAlt="Projects by Sebastian Duică — Quant, Applied AI, GIS & DirectX 12"
+  jsonLd={projectsJsonLd}
 >
   <div class="page-shell">
     <a href="#main-content" class="skip-link">Skip to content</a>
@@ -52,12 +101,14 @@ import ProjectAtlas from '../components/ProjectAtlas';
     line-height: 1.04;
     margin: 0 0 0.75rem;
     color: var(--ink-primary);
+    text-wrap: balance;
   }
 
   .atlas-lead {
     margin: 0;
     font-size: var(--text-lead);
     color: var(--ink-body);
+    text-wrap: pretty;
   }
 
   .atlas-filters {
@@ -81,12 +132,18 @@ import ProjectAtlas from '../components/ProjectAtlas';
     background-color: var(--surface-card);
     border: 1px solid var(--border-subtle);
     box-shadow: 0 1px 2px rgba(16, 20, 18, 0.03);
-    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms var(--ease-crisp);
   }
 
-  .filter-tab:hover {
-    border-color: var(--border-strong);
-    color: var(--ink-primary);
+  @media (hover: hover) and (pointer: fine) {
+    .filter-tab:not(.is-selected):hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+  }
+
+  .filter-tab:active {
+    transform: scale(0.97);
   }
 
   .filter-tab.is-selected {
@@ -126,6 +183,22 @@ import ProjectAtlas from '../components/ProjectAtlas';
 
   .ledger-shell {
     padding: 0.4rem 1.5rem;
+  }
+
+  @media (max-width: 600px) {
+    .atlas-filters {
+      gap: 0.4rem;
+    }
+
+    .filter-tab {
+      padding: 0.4rem 0.72rem;
+      font-size: 0.8125rem;
+      gap: 0.35rem;
+    }
+
+    .ledger-shell {
+      padding: 0.25rem 1.2rem;
+    }
   }
 
   .ledger-row {

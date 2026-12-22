@@ -9,12 +9,30 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  ogType?: 'website' | 'profile';
   ogImage?: string;
+  ogImageAlt?: string;
+  preloadImage?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description, ogImage = '/art/og-image.jpg' } = Astro.props;
+const {
+  title,
+  description,
+  ogType = 'website',
+  ogImage = '/art/og-image.jpg',
+  ogImageAlt = 'Sebastian Duică — Software Engineer at Apple & M.Sc. at TUM in Munich',
+  preloadImage,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = ogImage ? new URL(ogImage, Astro.site) : undefined;
+const robotsContent = noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 ---
 
 <!doctype html>
@@ -23,25 +41,65 @@ const ogImageURL = ogImage ? new URL(ogImage, Astro.site) : undefined;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="author" content="Sebastian Duică" />
+    <meta name="robots" content={robotsContent} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#FAFAF8" />
+
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {!noindex && (
+      <>
+        <link rel="canonical" href={canonicalURL} />
+        <link rel="alternate" hreflang="en" href={canonicalURL} />
+        <link rel="alternate" hreflang="x-default" href={canonicalURL} />
+      </>
+    )}
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="Sebastian Duică" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={ogType} />
+    {!noindex && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {ogImageURL && <meta property="og:image" content={ogImageURL} />}
+    {ogType === 'profile' && (
+      <>
+        <meta property="profile:first_name" content="Sebastian" />
+        <meta property="profile:last_name" content="Duică" />
+        <meta property="profile:username" content="pireu2" />
+      </>
+    )}
+    {ogImageURL && (
+      <>
+        <meta property="og:image" content={ogImageURL} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={ogImageAlt} />
+      </>
+    )}
 
     <meta name="twitter:card" content={ogImageURL ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {ogImageURL && <meta name="twitter:image" content={ogImageURL} />}
+    {ogImageURL && (
+      <>
+        <meta name="twitter:image" content={ogImageURL} />
+        <meta name="twitter:image:alt" content={ogImageAlt} />
+      </>
+    )}
+
+    {jsonLd && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
   </head>
   <body>
     <slot />

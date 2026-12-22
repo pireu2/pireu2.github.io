@@ -5,7 +5,7 @@ import { PROFILE } from '../data/profile';
 <footer class="sky-footer" id="sky-footer">
   <div class="sky-descent" aria-hidden="true"></div>
 
-  <div class="horizon-stage horizon-interactive">
+  <div class="horizon-stage">
     <div class="folio-container footer-content">
       <div class="footer-grid">
         <div class="footer-col-brand">
@@ -14,10 +14,10 @@ import { PROFILE } from '../data/profile';
             Software Engineer Intern at Apple · M.Sc. at TUM, Munich.
           </p>
           <div class="footer-social">
-            <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" class="sky-link">
+            <a href={PROFILE.links.github} target="_blank" rel="me noopener noreferrer" class="sky-link">
               GitHub
             </a>
-            <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer" class="sky-link">
+            <a href={PROFILE.links.linkedin} target="_blank" rel="me noopener noreferrer" class="sky-link">
               LinkedIn
             </a>
           </div>
@@ -28,8 +28,8 @@ import { PROFILE } from '../data/profile';
           <ul class="footer-list">
             <li><a href="/#work" class="sky-link">Work</a></li>
             <li><a href="/#route" class="sky-link">Route</a></li>
-            <li><a href="/projects" class="sky-link">All Projects</a></li>
-            <li><a href="/personal" class="sky-link">Personal</a></li>
+            <li><a href="/projects/" class="sky-link">All Projects</a></li>
+            <li><a href="/personal/" class="sky-link">Personal</a></li>
           </ul>
         </div>
 
@@ -82,18 +82,22 @@ import { PROFILE } from '../data/profile';
     position: relative;
     z-index: 3;
     margin-top: clamp(2.25rem, 4vw, 3.5rem);
-    background-color: var(--sky-celadon);
+    background-color: transparent;
     color: var(--sky-ink);
   }
 
-  /* Compact alabaster (#FAFAF8) -> luminous pale celadon (#DEE4DB) descent */
+  /* Eased transparent -> pale celadon (#DEE4DB) descent over archival paper */
   .sky-descent {
-    height: 72px;
+    height: 112px;
     background: linear-gradient(
       to bottom,
-      var(--bg-canvas) 0%,
-      #EFF2EC 50%,
-      var(--sky-celadon) 100%
+      rgba(222, 228, 219, 0) 0%,
+      rgba(222, 228, 219, 0.04) 18%,
+      rgba(222, 228, 219, 0.14) 36%,
+      rgba(222, 228, 219, 0.34) 54%,
+      rgba(222, 228, 219, 0.62) 72%,
+      rgba(222, 228, 219, 0.88) 88%,
+      #DEE4DB 100%
     );
   }
 
@@ -196,8 +200,10 @@ import { PROFILE } from '../data/profile';
     }
   }
 
-  .sky-link:hover {
-    color: var(--accent-rubric);
+  @media (hover: hover) and (pointer: fine) {
+    .sky-link:hover {
+      color: var(--accent-rubric);
+    }
   }
 
   .footer-bar {
@@ -220,8 +226,8 @@ import { PROFILE } from '../data/profile';
     aspect-ratio: 3 / 2;
     margin-top: -12px;
     overflow: hidden;
-    mask-image: linear-gradient(to bottom, transparent 0px, #000 24px, #000 100%);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0px, #000 24px, #000 100%);
+    mask-image: linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.35) 22px, #000 56px, #000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.35) 22px, #000 56px, #000 100%);
   }
 
   @media (min-width: 768px) {
@@ -277,6 +283,7 @@ import { PROFILE } from '../data/profile';
         let rafId = 0;
 
         const updateScrollZoom = () => {
+          if (!isVisible) return;
           const rect = footer.getBoundingClientRect();
           const vh = window.innerHeight || 900;
           const t = Math.min(1, Math.max(0, (vh - rect.top) / Math.max(1, vh + rect.height * 0.4)));
@@ -304,7 +311,6 @@ import { PROFILE } from '../data/profile';
         }
 
         window.addEventListener('scroll', updateScrollZoom, { passive: true });
-        updateScrollZoom();
 
         const t0 = performance.now();
         const animate = (now: number) => {
@@ -330,8 +336,11 @@ import { PROFILE } from '../data/profile';
         const observer = new IntersectionObserver(
           (entries) => {
             isVisible = entries.some((entry) => entry.isIntersecting);
-            if (isVisible && !rafId) {
-              rafId = requestAnimationFrame(animate);
+            if (isVisible) {
+              updateScrollZoom();
+              if (!rafId) {
+                rafId = requestAnimationFrame(animate);
+              }
             }
           },
           { rootMargin: '120px 0px' },

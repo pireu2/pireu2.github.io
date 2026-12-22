@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import SkyFooter from '../components/SkyFooter.astro';
+import ArchivalBackground from '../components/ArchivalBackground.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — Sebastian Duică"
+  description="The requested page could not be found on pireu2.github.io."
+  noindex={true}
+>
+  <div class="page-shell">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <Header active="none" />
+
+    <div class="content-wrap">
+      <ArchivalBackground />
+
+      <main id="main-content" class="folio-container not-found-main">
+        <section class="not-found-box" aria-labelledby="not-found-title">
+          <p class="not-found-code tabular">404</p>
+          <h1 id="not-found-title" class="not-found-title font-blackletter">Page Not Found</h1>
+          <p class="not-found-copy">
+            The page you are looking for does not exist or has moved.
+          </p>
+          <div class="not-found-actions">
+            <a href="/" class="btn-secondary">Back to Home</a>
+            <a href="/projects/" class="btn-secondary">View Projects</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <SkyFooter />
+  </div>
+</BaseLayout>
+
+<style>
+  .content-wrap {
+    position: relative;
+  }
+
+  .not-found-main {
+    padding: clamp(6rem, 15vh, 10.5rem) 0 clamp(4rem, 10vh, 7rem);
+    text-align: center;
+  }
+
+  .not-found-box {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .not-found-code {
+    margin: 0 0 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-rubric);
+  }
+
+  .not-found-title {
+    margin: 0 0 0.9rem;
+    font-size: var(--text-display);
+    line-height: 1.04;
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  .not-found-copy {
+    margin: 0 0 1.75rem;
+    font-size: var(--text-lead);
+    color: var(--ink-body);
+    text-wrap: balance;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+</style>

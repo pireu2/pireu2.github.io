@@ -5,11 +5,45 @@ import SkyFooter from '../components/SkyFooter.astro';
 import ArchivalBackground from '../components/ArchivalBackground.astro';
 import { MotoGallery } from '../components/PersonalShowcase';
 import { BODYBUILDING_DATA, GAMING_DATA, MOTO_DATA } from '../data/personal';
+
+const personalJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': 'https://pireu2.github.io/personal/#profilepage',
+      url: 'https://pireu2.github.io/personal/',
+      name: 'Personal — Sebastian Duică',
+      isPartOf: { '@id': 'https://pireu2.github.io/#website' },
+      mainEntity: { '@id': 'https://pireu2.github.io/#person' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pireu2.github.io/' },
+        { '@type': 'ListItem', position: 2, name: 'Personal', item: 'https://pireu2.github.io/personal/' },
+      ],
+    },
+    {
+      '@type': 'VideoObject',
+      name: 'CFMoto 450SR Track Day Onboard Footage',
+      description: 'Onboard track day lap footage on a CFMoto 450SR by Sebastian Duică.',
+      thumbnailUrl: 'https://pireu2.github.io/art/personal/moto-video-thumb.webp',
+      embedUrl: `https://www.youtube-nocookie.com/embed/${MOTO_DATA.videoId}`,
+      contentUrl: MOTO_DATA.videoUrl,
+      uploadDate: '2025-07-01T00:00:00+02:00',
+      author: { '@id': 'https://pireu2.github.io/#person' },
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title="Personal — Sebastian Duică"
-  description="Outside of work and university: motorcycling on a CFMoto 450SR, bodybuilding, and favorite RPG & grand strategy games."
+  description="Outside of software engineering: motorcycling on a CFMoto 450SR, bodybuilding, and favorite RPG & grand strategy games by Sebastian Duică (Duica)."
+  preloadImage={MOTO_DATA.photos[0]?.src}
+  ogImageAlt="Personal — Sebastian Duică: Motorcycling, Bodybuilding & Gaming"
+  jsonLd={personalJsonLd}
 >
   <div class="page-shell">
     <a href="#main-content" class="skip-link">Skip to content</a>
@@ -56,8 +90,8 @@ import { BODYBUILDING_DATA, GAMING_DATA, MOTO_DATA } from '../data/personal';
                   src={photo.src}
                   alt={photo.alt}
                   class="gym-img"
-                  width="960"
-                  height="1280"
+                  width="800"
+                  height="1000"
                   loading="lazy"
                   decoding="async"
                 />
@@ -77,7 +111,7 @@ import { BODYBUILDING_DATA, GAMING_DATA, MOTO_DATA } from '../data/personal';
             <a
               href={GAMING_DATA.steamUrl}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               class="btn-secondary"
             >
               {GAMING_DATA.steamLabel}
@@ -200,6 +234,9 @@ import { BODYBUILDING_DATA, GAMING_DATA, MOTO_DATA } from '../data/personal';
     position: relative;
     border-radius: 12px;
     overflow: hidden;
+    clip-path: inset(0 round 12px);
+    isolation: isolate;
+    transform: translateZ(0);
     background-color: var(--accent-obsidian);
     box-shadow: 0 12px 30px -12px rgba(16, 20, 18, 0.22);
     aspect-ratio: 16 / 10;
@@ -213,6 +250,11 @@ import { BODYBUILDING_DATA, GAMING_DATA, MOTO_DATA } from '../data/personal';
     padding: 0;
     border: 0;
     background: transparent;
+  }
+
+  .moto-stage-trigger:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2.5px var(--accent-rubric);
   }
 
   .moto-slide {
@@ -241,6 +283,8 @@ import { BODYBUILDING_DATA, GAMING_DATA, MOTO_DATA } from '../data/personal';
     width: 100%;
     height: 100%;
     border: 0;
+    border-radius: inherit;
+    clip-path: inset(0 round 12px);
     display: block;
   }
 
@@ -258,7 +302,7 @@ import { BODYBUILDING_DATA, GAMING_DATA, MOTO_DATA } from '../data/personal';
     overflow: hidden;
     aspect-ratio: 16 / 10;
     background-color: var(--surface-subtle);
-    opacity: 0.56;
+    opacity: 0.48;
     box-shadow: 0 4px 12px -6px rgba(16, 20, 18, 0.18);
     transition: opacity 150ms ease, transform 150ms var(--ease-crisp);
   }
@@ -300,6 +344,18 @@ import { BODYBUILDING_DATA, GAMING_DATA, MOTO_DATA } from '../data/personal';
     background-color: rgba(17, 19, 18, 0.78);
     color: #FFFFFF;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  }
+
+  @media (max-width: 480px) {
+    .moto-play-badge {
+      width: 26px;
+      height: 26px;
+    }
+
+    .moto-play-badge svg {
+      width: 12px;
+      height: 12px;
+    }
   }
 
   /* II. Bodybuilding Asymmetric Split + Diptych */

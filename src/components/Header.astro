@@ -2,10 +2,10 @@
 import { PROFILE } from '../data/profile';
 
 interface Props {
-  active?: 'home' | 'projects' | 'personal';
+  active?: 'home' | 'projects' | 'personal' | 'none';
 }
 
-const { active = 'home' } = Astro.props;
+const { active = 'none' } = Astro.props;
 ---
 
 <header class="site-header">
@@ -32,13 +32,13 @@ const { active = 'home' } = Astro.props;
     <nav class="site-nav" aria-label="Primary">
       <a href="/#work" class="nav-link">Work</a>
       <a href="/#route" class="nav-link">Route</a>
-      <a href="/projects" class:list={['nav-link', { 'is-active': active === 'projects' }]}>Projects</a>
-      <a href="/personal" class:list={['nav-link', { 'is-active': active === 'personal' }]}>Personal</a>
+      <a href="/projects/" class:list={['nav-link', { 'is-active': active === 'projects' }]} aria-current={active === 'projects' ? 'page' : undefined}>Projects</a>
+      <a href="/personal/" class:list={['nav-link', { 'is-active': active === 'personal' }]} aria-current={active === 'personal' ? 'page' : undefined}>Personal</a>
       <span class="nav-sep" aria-hidden="true"></span>
       <a
         href={PROFILE.links.github}
         target="_blank"
-        rel="noopener noreferrer"
+        rel="me noopener noreferrer"
         class="nav-link nav-ext"
       >
         GitHub
@@ -46,7 +46,7 @@ const { active = 'home' } = Astro.props;
       <a
         href={PROFILE.links.linkedin}
         target="_blank"
-        rel="noopener noreferrer"
+        rel="me noopener noreferrer"
         class="nav-link nav-ext"
       >
         LinkedIn
@@ -106,39 +106,6 @@ const { active = 'home' } = Astro.props;
     margin-right: -0.45rem;
     opacity: 0;
     transform: scale(0.82);
-  }
-
-  @media (max-width: 440px) {
-    .brand-mark {
-      gap: 0.35rem;
-    }
-
-    .brand-avatar-slot {
-      width: 26px;
-      margin-right: 0;
-    }
-
-    .brand-avatar-slot.is-hidden-in-hero {
-      margin-right: -0.35rem;
-    }
-
-    .brand-avatar {
-      width: 26px;
-      height: 26px;
-    }
-
-    .brand-name {
-      font-size: 0.82rem;
-    }
-
-    .site-nav {
-      gap: 0.08rem;
-    }
-
-    .nav-link {
-      padding: 0 0.24rem;
-      font-size: 0.77rem;
-    }
   }
 
   @media (min-width: 640px) {
@@ -242,9 +209,11 @@ const { active = 'home' } = Astro.props;
     }
   }
 
-  .nav-link:hover {
-    color: var(--ink-primary);
-    background-color: rgba(17, 19, 18, 0.04);
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover {
+      color: var(--ink-primary);
+      background-color: rgba(17, 19, 18, 0.04);
+    }
   }
 
   .nav-link.is-active {

@@ -39,9 +39,24 @@ export function MotoGallery({ photos, videoId, videoThumb }: MotoGalleryProps) {
 
   const activePhotoIdx = typeof selected === 'number' ? selected : 0;
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const order: (number | 'video')[] = [...photos.map((_, i) => i), 'video'];
+    const idx = order.indexOf(selected);
+    const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + order.length) % order.length;
+    const next = order[nextIdx];
+    if (typeof next === 'number') {
+      selectPhoto(next);
+    } else {
+      setSelected('video');
+    }
+  };
+
   return (
     <div
       className="moto-gallery"
+      onKeyDown={handleKeyDown}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -74,6 +89,7 @@ export function MotoGallery({ photos, videoId, videoThumb }: MotoGalleryProps) {
                   className={`moto-slide ${isActive ? 'is-active' : ''} ${isPrev ? 'is-prev' : ''}`}
                   style={{ objectPosition: photo.objectPosition }}
                   loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={i === 0 ? 'high' : undefined}
                   decoding="async"
                 />
               );

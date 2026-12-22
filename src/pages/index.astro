@@ -9,11 +9,120 @@ import { FLAGSHIP_PROJECTS } from '../data/projects';
 const featuredProjects = FLAGSHIP_PROJECTS.filter((p) => p.featured);
 const leadProject = featuredProjects.find((p) => p.lead);
 const gridProjects = featuredProjects.filter((p) => !p.lead);
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://pireu2.github.io/#website',
+      url: 'https://pireu2.github.io/',
+      name: 'Sebastian Duică',
+      alternateName: ['Sebastian Duica', 'pireu2'],
+      inLanguage: 'en',
+      publisher: { '@id': 'https://pireu2.github.io/#person' },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': 'https://pireu2.github.io/#profilepage',
+      url: 'https://pireu2.github.io/',
+      name: 'Sebastian Duică — Software Engineer | Apple & TUM',
+      dateModified: new Date().toISOString().split('T')[0],
+      mainEntity: { '@id': 'https://pireu2.github.io/#person' },
+      isPartOf: { '@id': 'https://pireu2.github.io/#website' },
+    },
+    {
+      '@type': 'Person',
+      '@id': 'https://pireu2.github.io/#person',
+      name: 'Sebastian Duică',
+      givenName: 'Sebastian',
+      familyName: 'Duică',
+      alternateName: ['Sebastian Duica', 'pireu2'],
+      url: 'https://pireu2.github.io/',
+      image: 'https://pireu2.github.io/art/portrait-bust.webp',
+      jobTitle: 'Software Engineer Intern',
+      description:
+        'Software Engineer Intern on the Wireless Data Science team at Apple in Munich and M.Sc. Data Engineering & Analytics student at TUM.',
+      nationality: {
+        '@type': 'Country',
+        name: 'Romania',
+      },
+      hasOccupation: {
+        '@type': 'Occupation',
+        name: 'Software Engineer',
+        occupationLocation: {
+          '@type': 'City',
+          name: 'Munich',
+        },
+      },
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Apple',
+        url: 'https://www.apple.com',
+      },
+      affiliation: [
+        { '@type': 'Organization', name: 'Apple', url: 'https://www.apple.com' },
+        { '@type': 'Organization', name: 'EY', url: 'https://www.ey.com' },
+        { '@type': 'CollegeOrUniversity', name: 'Technical University of Munich', url: 'https://www.tum.de/' },
+        { '@type': 'CollegeOrUniversity', name: 'Technical University of Cluj-Napoca', url: 'https://www.utcluj.ro/' },
+      ],
+      alumniOf: [
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'Technical University of Munich',
+          sameAs: 'https://www.tum.de/',
+        },
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'Technical University of Cluj-Napoca',
+          sameAs: 'https://www.utcluj.ro/',
+        },
+      ],
+      homeLocation: {
+        '@type': 'Place',
+        name: 'Munich, Bavaria, Germany',
+      },
+      sameAs: [
+        PROFILE.links.github,
+        PROFILE.links.linkedin,
+        'https://steamcommunity.com/id/pireu/',
+      ],
+      knowsAbout: [
+        'Software Engineering',
+        'Data Engineering',
+        'Applied Machine Learning',
+        'Multi-Agent AI',
+        'Python',
+        'C++',
+        'C#',
+        '.NET Core',
+        'TypeScript',
+        'React',
+        'FastAPI',
+        'PostgreSQL',
+        'DirectX 12',
+      ],
+      hasCredential: CERTIFICATIONS.map((c) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: c.title,
+        url: c.url,
+        recognizedBy: {
+          '@type': 'Organization',
+          name: c.issuer,
+        },
+      })),
+      award: AWARDS.map((a) => `${a.placement} — ${a.event} (${a.date})`),
+    },
+  ],
+};
 ---
 
 <BaseLayout
-  title="Sebastian Duică — Software, Data & Applied AI"
-  description="Personal portfolio and engineering atlas of Sebastian Duică: Software Engineer Intern at Apple (Wireless Data Science), M.Sc. Data Engineering & Analytics at TUM."
+  title="Sebastian Duică — Software Engineer | Apple & TUM"
+  description="Sebastian Duică (Duica), Software Engineer Intern at Apple (Wireless Data Science) and M.Sc. student at TUM in Munich. Projects in applied AI, data, and systems."
+  ogType="profile"
+  preloadImage="/art/portrait-bust.webp"
+  jsonLd={homeJsonLd}
 >
   <div class="page-shell">
     <a href="#main-content" class="skip-link">Skip to content</a>
@@ -25,15 +134,16 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
       <main id="main-content" class="folio-container">
         <!-- HERO -->
         <section class="hero-section" id="hero-section" aria-labelledby="hero-title">
-          <div class="hero-arch-wrap" aria-hidden="true">
-            <div class="hero-arch-stone"></div>
+          <div class="hero-arch-wrap">
+            <div class="hero-arch-stone" aria-hidden="true"></div>
             <img
               src="/art/portrait-bust.webp"
-              alt="Sebastian Duică"
+              alt="Sebastian Duică — Software Engineer Intern at Apple and M.Sc. student at TUM"
               class="hero-arch-img"
               width="640"
               height="640"
               loading="eager"
+              fetchpriority="high"
               decoding="async"
             />
           </div>
@@ -97,7 +207,7 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
               </svg>
               <span class="btn-cartouche-label">Get in Touch</span>
             </a>
-            <a href="/personal" class="btn-secondary">Find More About Me</a>
+            <a href="/personal/" class="btn-secondary">Find More About Me</a>
           </div>
 
           <p class="hero-availability">
@@ -213,7 +323,7 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
           </div>
 
           <div class="atlas-link-row">
-            <a href="/projects" class="atlas-editorial-link">
+            <a href="/projects/" class="atlas-editorial-link">
               Browse all 13 projects
             </a>
           </div>
@@ -272,7 +382,7 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
                         <div class="stop-entry">
                           <div class="entry-head">
                             <strong>{entry.role}</strong>
-                            <span class="entry-org">· {entry.org}</span>
+                            <span class="entry-org">{entry.org}</span>
                             <span class="entry-dates tabular">{entry.dates}</span>
                           </div>
                           <p class="entry-detail">{entry.detail}</p>
@@ -300,19 +410,16 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
                     {award.placement}
                   </span>
                   <span class="honour-event">
-                    {award.event}
+                    <span class="honour-event-name">{award.event}</span>
                     {award.project && award.repoUrl && (
-                      <>
-                        {' · '}
-                        <a
-                          href={award.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="inline-link"
-                        >
-                          {award.project}
-                        </a>
-                      </>
+                      <a
+                        href={award.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-link honour-project"
+                      >
+                        {award.project}
+                      </a>
                     )}
                   </span>
                   <span class="honour-date tabular">{award.date}</span>
@@ -333,10 +440,10 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
                 <h3 class="ledger-subhead">Summer 2027</h3>
                 <p class="availability-copy">{PROFILE.availability}</p>
                 <div class="availability-links">
-                  <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer" class="card-link">
+                  <a href={PROFILE.links.linkedin} target="_blank" rel="me noopener noreferrer" class="card-link">
                     Connect on LinkedIn
                   </a>
-                  <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" class="card-link">
+                  <a href={PROFILE.links.github} target="_blank" rel="me noopener noreferrer" class="card-link">
                     GitHub (@pireu2)
                   </a>
                 </div>
@@ -348,9 +455,9 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
                   {CERTIFICATIONS.map((cert) => (
                     <li>
                       <a href={cert.url} target="_blank" rel="noopener noreferrer" class="cert-link">
-                        {cert.title}
+                        <span class="cert-title">{cert.title}</span>
+                        <span class="cert-meta tabular">{cert.issuer} · {cert.date}</span>
                       </a>
-                      <span class="cert-meta tabular"> · {cert.issuer}, {cert.date}</span>
                     </li>
                   ))}
                 </ul>
@@ -384,6 +491,22 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
     width: 146px;
     height: 142px;
     margin: 0 auto 0.9rem;
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 68%,
+      rgba(0, 0, 0, 0.72) 79%,
+      rgba(0, 0, 0, 0.28) 90%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 68%,
+      rgba(0, 0, 0, 0.72) 79%,
+      rgba(0, 0, 0, 0.28) 90%,
+      transparent 100%
+    );
   }
 
   @media (min-width: 640px) {
@@ -399,9 +522,7 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
     border-radius: 999px 999px 0 0;
     border: 1px solid rgba(197, 179, 141, 0.55);
     border-bottom: 0;
-    background: radial-gradient(circle at 50% 38%, #F1EFEA 0%, #E6E2D8 72%, rgba(230, 226, 216, 0) 100%);
-    mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%);
+    background: linear-gradient(to bottom, #F1EFEA 0%, #E7E3DA 100%);
   }
 
   .hero-arch-img {
@@ -412,8 +533,6 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
     object-fit: cover;
     object-position: 50% 12%;
     display: block;
-    mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 99%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 74%, transparent 99%);
   }
 
   .hero-title {
@@ -578,9 +697,11 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
     transition: color 150ms ease, text-decoration-color 150ms ease;
   }
 
-  .atlas-editorial-link:hover {
-    color: var(--accent-rubric);
-    text-decoration-color: var(--accent-rubric);
+  @media (hover: hover) and (pointer: fine) {
+    .atlas-editorial-link:hover {
+      color: var(--accent-rubric);
+      text-decoration-color: var(--accent-rubric);
+    }
   }
 
   :global(html.js-motion) [data-reveal] {
@@ -772,6 +893,11 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
     color: var(--ink-body);
   }
 
+  .entry-org::before {
+    content: '· ';
+    color: var(--ink-muted);
+  }
+
   .entry-dates {
     margin-left: auto;
     font-size: 0.8rem;
@@ -844,8 +970,17 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
   }
 
   .honour-event {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.14rem;
     font-size: 0.95rem;
     color: var(--ink-primary);
+  }
+
+  .honour-project {
+    font-size: 0.85rem;
+    color: var(--ink-body);
   }
 
   .inline-link {
@@ -857,9 +992,11 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
     transition: color 150ms ease, text-decoration-color 150ms ease;
   }
 
-  .inline-link:hover {
-    color: var(--accent-rubric);
-    text-decoration-color: var(--accent-rubric);
+  @media (hover: hover) and (pointer: fine) {
+    .inline-link:hover {
+      color: var(--accent-rubric);
+      text-decoration-color: var(--accent-rubric);
+    }
   }
 
   .honour-date {
@@ -891,25 +1028,33 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
+    gap: 0.25rem;
     font-size: 0.9rem;
   }
 
   .cert-link {
-    display: inline-block;
-    padding-block: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    padding-block: 0.45rem;
+    text-decoration: none;
+  }
+
+  .cert-title {
     color: var(--ink-primary);
     font-weight: 500;
-    text-decoration: none;
+    line-height: 1.35;
     transition: color 150ms ease;
   }
 
-  .cert-link:hover {
-    color: var(--accent-rubric);
+  @media (hover: hover) and (pointer: fine) {
+    .cert-link:hover .cert-title {
+      color: var(--accent-rubric);
+    }
   }
 
   .cert-meta {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--ink-muted);
   }
 
@@ -956,6 +1101,15 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
 
     .stop-card {
       padding: 1.1rem 1.15rem;
+    }
+
+    .entry-head {
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .entry-org::before {
+      content: none;
     }
 
     .entry-dates {
@@ -1097,6 +1251,12 @@ const gridProjects = featuredProjects.filter((p) => !p.lead);
         }
 
         if (Math.abs(targetT - currentT) < 0.001) {
+          currentT = targetT;
+          inkLine.style.strokeDashoffset = `${(spanH * (1 - currentT)).toFixed(2)}`;
+          if (nib) {
+            nib.style.transform = `translate3d(0, ${(currentT * spanH).toFixed(2)}px, 0)`;
+            nib.style.opacity = currentT > 0.01 && currentT < 0.992 ? '1' : '0';
+          }
           rafId = 0;
         } else {
           rafId = requestAnimationFrame(renderRoute);

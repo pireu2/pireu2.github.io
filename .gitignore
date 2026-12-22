@@ -35,3 +35,6 @@ docs/design/bg-templates/
 cv/*.aux
 cv/*.log
 cv/*.out
+cv/Sebastian-Duica-CV.fdb_latexmk
+cv/Sebastian-Duica-CV.fls
+cv/Sebastian-Duica-CV.synctex.gz

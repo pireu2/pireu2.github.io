@@ -11,6 +11,21 @@ const projectsJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'WebSite',
+      '@id': 'https://pireu2.github.io/#website',
+      url: 'https://pireu2.github.io/',
+      name: 'Sebastian Duică',
+      inLanguage: 'en',
+      publisher: { '@id': 'https://pireu2.github.io/#person' },
+    },
+    {
+      '@type': 'Person',
+      '@id': 'https://pireu2.github.io/#person',
+      name: 'Sebastian Duică',
+      alternateName: ['Sebastian Duica', 'pireu2'],
+      url: 'https://pireu2.github.io/',
+    },
+    {
       '@type': 'CollectionPage',
       '@id': 'https://pireu2.github.io/projects/#collection',
       url: 'https://pireu2.github.io/projects/',

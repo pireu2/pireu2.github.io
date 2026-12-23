@@ -6,14 +6,34 @@ import ArchivalBackground from '../components/ArchivalBackground.astro';
 import { MotoGallery } from '../components/PersonalShowcase';
 import { BODYBUILDING_DATA, GAMING_DATA, MOTO_DATA } from '../data/personal';
 
+const isoNow = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+
 const personalJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://pireu2.github.io/#website',
+      url: 'https://pireu2.github.io/',
+      name: 'Sebastian Duică',
+      inLanguage: 'en',
+      publisher: { '@id': 'https://pireu2.github.io/#person' },
+    },
+    {
+      '@type': 'Person',
+      '@id': 'https://pireu2.github.io/#person',
+      name: 'Sebastian Duică',
+      alternateName: ['Sebastian Duica', 'pireu2'],
+      url: 'https://pireu2.github.io/',
+      image: 'https://pireu2.github.io/art/portrait-bust.webp',
+    },
     {
       '@type': 'ProfilePage',
       '@id': 'https://pireu2.github.io/personal/#profilepage',
       url: 'https://pireu2.github.io/personal/',
       name: 'Personal — Sebastian Duică',
+      dateCreated: '2026-12-21T00:00:00Z',
+      dateModified: isoNow,
       isPartOf: { '@id': 'https://pireu2.github.io/#website' },
       mainEntity: { '@id': 'https://pireu2.github.io/#person' },
     },
@@ -32,7 +52,12 @@ const personalJsonLd = {
       embedUrl: `https://www.youtube-nocookie.com/embed/${MOTO_DATA.videoId}`,
       contentUrl: MOTO_DATA.videoUrl,
       uploadDate: '2025-07-01T00:00:00+02:00',
-      author: { '@id': 'https://pireu2.github.io/#person' },
+      author: {
+        '@type': 'Person',
+        '@id': 'https://pireu2.github.io/#person',
+        name: 'Sebastian Duică',
+        url: 'https://pireu2.github.io/',
+      },
     },
   ],
 };

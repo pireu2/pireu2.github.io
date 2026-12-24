@@ -244,11 +244,11 @@ const homeJsonLd = {
                 <p class="card-summary">{leadProject.summary}</p>
                 <div class="card-foot">
                   <div class="card-bottom">
-                    <span class="card-stack">
-                      {leadProject.stack}
+                    <div class="card-meta-col">
+                      <span class="card-stack">{leadProject.stack}</span>
                       {leadProject.teammates && leadProject.teammates.length > 0 && (
-                        <>
-                          {' · with '}
+                        <span class="card-teammates">
+                          with{' '}
                           {leadProject.teammates.map((t, idx) => (
                             <>
                               {idx > 0 ? ', ' : ''}
@@ -257,9 +257,9 @@ const homeJsonLd = {
                               </a>
                             </>
                           ))}
-                        </>
+                        </span>
                       )}
-                    </span>
+                    </div>
                     <div class="card-links">
                       {leadProject.links.map((link) => (
                         <a
@@ -322,11 +322,11 @@ const homeJsonLd = {
                   </p>
 
                   <div class="card-bottom">
-                    <span class="card-stack">
-                      {project.stack}
+                    <div class="card-meta-col">
+                      <span class="card-stack">{project.stack}</span>
                       {project.teammates && project.teammates.length > 0 && (
-                        <>
-                          {' · with '}
+                        <span class="card-teammates">
+                          with{' '}
                           {project.teammates.map((t, tidx) => (
                             <>
                               {tidx > 0 ? ', ' : ''}
@@ -335,9 +335,9 @@ const homeJsonLd = {
                               </a>
                             </>
                           ))}
-                        </>
+                        </span>
                       )}
-                    </span>
+                    </div>
                     <div class="card-links">
                       {project.links.map((link) => (
                         <a

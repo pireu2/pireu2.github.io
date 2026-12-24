@@ -116,7 +116,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     teammates: [{ name: 'Răzvan Cosma', url: 'https://razvicosma.github.io/' }],
     summary:
       'Six-agent social-engineering simulation platform with 3-burst multi-provider OSINT, ComfyUI identity fabrication, Playwright QA auditing, and a live SSE Target Intelligence Monitor.',
-    stack: 'Python, FastAPI, vLLM, Playwright',
+    stack: 'Python, FastAPI, vLLM',
     links: [
       { label: 'Repository', url: 'https://github.com/OnlyChuds/agentic-social-honey-pot' },
       { label: 'Video Demo', url: 'https://www.youtube.com/watch?v=31mLhBaz1e4' },
@@ -166,10 +166,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     summary:
       'AI disaster response and property platform fusing Sentinel-1 SAR satellite change detection via Google Earth Engine, PostGIS parcel geometry, and automated insurance claim PDFs.',
     stack: 'FastAPI, PostGIS, Google Earth Engine, Next.js 16',
-    links: [
-      { label: 'Live App', url: 'https://spotyfire-frontend.vercel.app/' },
-      { label: 'Repository', url: 'https://github.com/pireu2/spotyfire' },
-    ],
+    links: [{ label: 'Repository', url: 'https://github.com/pireu2/spotyfire' }],
   },
   {
     id: 'siren-net',
@@ -194,10 +191,7 @@ export const SUPPORTING_PROJECTS: SupportingProject[] = [
     date: 'Oct 2025 – Jan 2026',
     summary: 'Containerized microservices platform behind Nginx with auth, device, chat, WebSocket, load-balancer, and simulator services.',
     stack: 'Docker Compose, Nginx, Node.js, PostgreSQL',
-    links: [
-      { label: 'Live', url: 'https://energy-management-system-mu.vercel.app' },
-      { label: 'Repo', url: 'https://github.com/pireu2/energy-management-system' },
-    ],
+    links: [{ label: 'Repo', url: 'https://github.com/pireu2/energy-management-system' }],
   },
   {
     id: 'benchmark-app',

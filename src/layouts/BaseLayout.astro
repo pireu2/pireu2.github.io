@@ -1,8 +1,20 @@
 ---
-import '@fontsource/pirata-one/400.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
+import '@fontsource/pirata-one/latin-400.css';
+import '@fontsource/pirata-one/latin-ext-400.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-ext-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-ext-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-ext-600.css';
+import pirataLatinUrl from '@fontsource/pirata-one/files/pirata-one-latin-400-normal.woff2?url';
+import pirataExtUrl from '@fontsource/pirata-one/files/pirata-one-latin-ext-400-normal.woff2?url';
+import inter400Url from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import inter400ExtUrl from '@fontsource/inter/files/inter-latin-ext-400-normal.woff2?url';
+import inter500Url from '@fontsource/inter/files/inter-latin-500-normal.woff2?url';
+import inter500ExtUrl from '@fontsource/inter/files/inter-latin-ext-500-normal.woff2?url';
+import inter600Url from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
+import inter600ExtUrl from '@fontsource/inter/files/inter-latin-ext-600-normal.woff2?url';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -46,6 +58,14 @@ const robotsContent = noindex
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#FAFAF8" />
 
+    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={pirataLatinUrl} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={pirataExtUrl} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={inter400Url} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={inter400ExtUrl} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={inter500Url} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={inter500ExtUrl} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={inter600Url} />
+    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={inter600ExtUrl} />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
 
     <link rel="icon" href="/favicon.ico" sizes="any" />

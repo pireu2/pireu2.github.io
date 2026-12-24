@@ -1,56 +1,47 @@
-# Sebastian Duică (Sebastian Duica / @pireu2)
+# Sebastian Duică
 
-> Software Engineer Intern on the Wireless Data Science team at Apple in Munich and M.Sc. Data Engineering & Analytics student at Technical University of Munich (TUM). Previously Full Stack Software Engineer at EY in Cluj-Napoca.
+> Personal website and engineering portfolio of Sebastian Duică (Sebastian Duica, @pireu2): Software Engineer Intern on the Wireless Data Science team at Apple in Munich and M.Sc. Data Engineering & Analytics student at Technical University of Munich (TUM).
 
-## Canonical Pages
-- Home & Experience: https://pireu2.github.io/
-- Engineering Projects (13 public builds): https://pireu2.github.io/projects/
-- Personal (Motorcycling, Bodybuilding, Gaming): https://pireu2.github.io/personal/
-- CV (PDF): https://pireu2.github.io/Sebastian-Duica-CV.pdf
+Previously Full Stack Software Engineer at EY in Cluj-Napoca (C#, .NET Core, React, TypeScript, EF Core, Python LLM assistants) after completing a B.Sc. in Computer Science at UTCN (GPA 9.06, Diploma Thesis 9.70). Open to Summer 2027 Software Engineering, Data Engineering, and Quant Engineering roles in Munich and beyond.
 
-## Profiles
-- GitHub: https://github.com/pireu2
-- LinkedIn: https://www.linkedin.com/in/duica-sebastian/
-- Steam: https://steamcommunity.com/id/pireu/
+## Site Pages
 
-## Experience & Education
-- **Apple** (Dec 2026 – Present, Munich): Software Engineer Intern, Wireless Technologies & Ecosystems (Wireless Data Science). Software engineering, data pipelines, agentic workflows, and applied ML.
-- **EY** (Jul 2025 – Oct 2026, Cluj-Napoca): Full Stack Software Engineer (C#, .NET Core, React, TypeScript, EF Core, SQL Server, Python LLM assistants).
-- **MEGAGIS SRL** (Apr 2021 – Jul 2022, Târgoviște): Geospatial data operator for land surveying and GIS projects.
-- **Technical University of Munich (TUM)** (Oct 2026 – Present): M.Sc. Data Engineering & Analytics.
-- **Technical University of Cluj-Napoca (UTCN)** (Oct 2022 – Jul 2026): B.Sc. Computer Science (GPA 9.06, Diploma Thesis 9.70).
+- [Home, Experience Route & Honours](https://pireu2.github.io/): Hero overview, selected works, career route across Târgoviște, Cluj-Napoca, and Munich, competition awards, and verified credentials.
+- [Projects Atlas (13 Public Builds)](https://pireu2.github.io/projects/): Filterable portfolio spanning Quant & Data, Applied AI & Agents, Full-Stack & GIS, and Graphics & Systems.
+- [Personal (Motorcycling, Bodybuilding & Gaming)](https://pireu2.github.io/personal/): CFMoto 450SR track gallery with onboard lap video, training diptych, and favorite RPG & grand strategy titles.
+- [Curriculum Vitae (PDF)](https://pireu2.github.io/Sebastian-Duica-CV.pdf): Single-page resume covering Apple, EY, TUM, UTCN, and hackathon placements.
 
-## Flagship Public Projects
-1. **HRT × muniQuant: Aluminium Bot & Algo Arena** (1st Place Trading & 2nd Place Algo Design): https://github.com/OnlyChuds/hrt-algo-arena | https://github.com/OnlyChuds/aluminium-trading-bot
-2. **ChronoLux Digital Twin** (DirectX 12 / Unity HDRP ray tracer, B.Sc. Thesis 9.70): https://github.com/pireu2/chronolux
-3. **Takt: Agentic Procurement Engine** (OpenAI × CSEE Hackathon): https://github.com/OnlyChuds/takt-engine
-4. **Agentic Social Honeypot** (3rd Place, START Hack Munich): https://github.com/OnlyChuds/agentic-social-honey-pot
-5. **BuildStack** (Next.js 16 + FastAPI + LangGraph + pgvector): https://github.com/pireu2/buildstack
-6. **Megagis: Topography & GIS** (Production client platform): https://megagis.ro | https://github.com/pireu2/megagis
-7. **Spotyfire** (1st Place, Polihack v.18): https://github.com/pireu2/spotyfire
-8. **Siren-Net** (Go + Ollama + ComfyUI): https://github.com/pireu2/siren-net
+## Profiles & Collaborators
 
-## Additional Public Projects
-- **Energy Management System**: https://github.com/pireu2/energy-management-system
-- **BenchCraft**: https://github.com/pireu2/benchmark-app
-- **OpenGL 3D Renderer**: https://github.com/pireu2/opengl_project
-- **Rain Prediction (IoT + ML)**: https://github.com/pireu2/rain-prediction
-- **Travel Guide**: https://github.com/pireu2/travel-guide
+- [GitHub (@pireu2)](https://github.com/pireu2): Public repositories across applied AI, data pipelines, and systems graphics.
+- [LinkedIn](https://www.linkedin.com/in/duica-sebastian/): Professional profile and work history.
+- [OnlyChuds](https://github.com/OnlyChuds): Hackathon and quantitative engineering team.
+- [Răzvan Cosma](https://razvicosma.github.io/): Teammate on HRT × muniQuant, Takt Engine, and START Hack Munich projects.
+- [Steam (@pireu)](https://steamcommunity.com/id/pireu/): Gaming profile.
 
-## Awards
-- 1st Place Trading & 2nd Place Algo Design — HRT × muniQuant (Dec 2026)
-- 3rd Place — START Hack Munich (Nov 2026)
-- 1st Place (Web) — Polihack v.18 (Dec 2025)
-- 1st Place — Coderun 5th Edition (Dec 2024)
-- 2nd Place — Hackmk (Apr 2024)
-- 2nd Place — Coderun 4th Edition (Dec 2023)
+## Flagship Projects
 
-## Credentials
-- CS50's Web Programming with Python & JavaScript — Harvard CS50 (Oct 2023)
-- Microsoft DP-080: Transact-SQL Querying — Microsoft (Sep 2023)
-- CS50's Introduction to Artificial Intelligence with Python — Harvard CS50 (Sep 2023)
-- CS50's Introduction to Computer Science — Harvard CS50 (Jul 2023)
-- CS50's Introduction to Programming with Python — Harvard CS50 (Jul 2023)
+- [HRT × muniQuant: Aluminium Bot & Algo Arena](https://github.com/OnlyChuds/hrt-algo-arena): 1st Place Trading & 2nd Place Algo Design (Dec 2026) — causal commodity trading state machine and Bayesian return predictor built with Răzvan Cosma.
+- [ChronoLux Digital Twin](https://github.com/pireu2/chronolux): DirectX 12 and Unity HDRP texture-space Monte Carlo path tracer for heritage light dosimetry (B.Sc. Thesis, 9.70).
+- [Takt: Agentic Procurement Engine](https://github.com/OnlyChuds/takt-engine): Autonomous procurement reconciliation agents over SQLite WAL + Hybrid FTS (OpenAI × CSEE Hackathon).
+- [Agentic Social Honeypot](https://github.com/OnlyChuds/agentic-social-honey-pot): 3rd Place at START Hack Munich (Nov 2026) — six-agent social-engineering simulation platform built with Răzvan Cosma.
+- [BuildStack](https://github.com/pireu2/buildstack): AI materials discovery platform with split Node.js/FastAPI microservices, LangGraph agents, and pgvector hybrid search.
+- [Megagis: Topography & GIS](https://megagis.ro): Bilingual (RO/EN) production platform for SC MEGAGIS SRL.
+- [Spotyfire](https://github.com/pireu2/spotyfire): 1st Place at Polihack v.18 — Sentinel-1 SAR satellite disaster assessment and PostGIS claims platform.
+- [Siren-Net](https://github.com/pireu2/siren-net): Go priority-queue scheduler multiplexing DeepSeek R1-7B via Ollama and ComfyUI/Stable Diffusion pipelines.
 
-## Availability
-Open to connecting around Summer 2027 Software Engineering, Data Engineering, or Quant Engineering roles in Munich and beyond.
+## Additional Projects
+
+- [Energy Management System](https://github.com/pireu2/energy-management-system): Containerized microservices platform behind Nginx with auth, device, chat, WebSocket, and simulator services.
+- [BenchCraft](https://github.com/pireu2/benchmark-app): Native Android benchmarking suite profiling CPU, OpenGL ES GPU, RAM bandwidth, and storage I/O.
+- [OpenGL 3D Renderer](https://github.com/pireu2/opengl_project): Custom C++17 / GLSL 3D renderer with atmospheric scattering, water reflections, and instanced grass.
+- [Rain Prediction (IoT + ML)](https://github.com/pireu2/rain-prediction): ESP32 sensor client paired with a Flask/Keras neural rainfall predictor.
+- [Travel Guide](https://github.com/pireu2/travel-guide): Interactive itinerary builder with drag-and-drop planning, weather, budget, and currency tools.
+
+## Verified Credentials
+
+- [CS50's Web Programming with Python & JavaScript](https://certificates.cs50.io/ef504c9c-3aa7-4bfd-a8ad-a12accbe9dab.pdf?size=A4): Harvard CS50 (Oct 2023).
+- [Microsoft DP-080: Transact-SQL Querying](https://learn.microsoft.com/en-us/training/achievements/learn.wwl.get-started-querying-with-transact-sql.trophy?username=SebastianDuica-9630&sharingId=6F56D4A60917CD36): Microsoft (Sep 2023).
+- [CS50's Introduction to Artificial Intelligence with Python](https://certificates.cs50.io/1264479f-7981-47aa-bad0-323dd0a43db6.pdf?size=A4): Harvard CS50 (Sep 2023).
+- [CS50's Introduction to Computer Science](https://certificates.cs50.io/794ce5b3-1c07-4eb0-9d68-05d25ca36a72.pdf?size=A4): Harvard CS50 (Jul 2023).
+- [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/certificates/e2269306-3511-4aaf-8f61-02dc129a715c): Harvard CS50 (Jul 2023).

@@ -80,7 +80,27 @@ export default function ProjectAtlas() {
                     {project.highlight}
                   </p>
                   <div className="card-bottom">
-                    <span className="card-stack">{project.stack}</span>
+                    <span className="card-stack">
+                      {project.stack}
+                      {project.teammates && project.teammates.length > 0 && (
+                        <>
+                          {' · with '}
+                          {project.teammates.map((t, idx) => (
+                            <span key={t.url}>
+                              {idx > 0 ? ', ' : ''}
+                              <a
+                                href={t.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-link"
+                              >
+                                {t.name}
+                              </a>
+                            </span>
+                          ))}
+                        </>
+                      )}
+                    </span>
                     <div className="card-links">
                       {project.links.map((link) => (
                         <a
@@ -89,6 +109,7 @@ export default function ProjectAtlas() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="card-link"
+                          aria-label={`${link.label} — ${project.title}`}
                         >
                           {link.label}
                         </a>
@@ -128,6 +149,7 @@ export default function ProjectAtlas() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="card-link"
+                        aria-label={`${link.label} — ${item.title}`}
                       >
                         {link.label}
                       </a>

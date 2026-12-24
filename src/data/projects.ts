@@ -14,6 +14,11 @@ export interface CardAccent {
   variant: 'tr' | 'br' | 'metrics';
 }
 
+export interface TeammateLink {
+  name: string;
+  url: string;
+}
+
 export interface FlagshipProject {
   id: string;
   title: string;
@@ -26,6 +31,7 @@ export interface FlagshipProject {
   featured: boolean;
   lead?: boolean;
   accent?: CardAccent;
+  teammates?: TeammateLink[];
   links: ProjectLink[];
 }
 
@@ -58,6 +64,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     featured: true,
     lead: true,
     accent: { src: '/art/plates/portolan-plate.webp', variant: 'metrics' },
+    teammates: [{ name: 'Răzvan Cosma', url: 'https://razvicosma.github.io/' }],
     summary:
       'Causal commodity trading state machine trained on 22 years of hourly aluminium bars and 45,937 news headlines, paired with a synthetic market prediction engine forecasting 10-bar market-adjusted returns via Garman–Klass volatility and Bayesian latent-state inference.',
     stack: 'Python, NumPy, Pandas, Scikit-learn',
@@ -105,6 +112,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     date: 'Nov 2026',
     featured: true,
     accent: { src: '/art/plates/durer-skull-plate.webp', variant: 'tr' },
+    teammates: [{ name: 'Răzvan Cosma', url: 'https://razvicosma.github.io/' }],
     summary:
       'Six-agent social-engineering simulation platform with 3-burst multi-provider OSINT, ComfyUI identity fabrication, Playwright QA auditing, and a live SSE Target Intelligence Monitor.',
     stack: 'Python, FastAPI, vLLM, Playwright',

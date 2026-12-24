@@ -23,7 +23,7 @@ Previously Full Stack Software Engineer at EY in Cluj-Napoca (C#, .NET Core, Rea
 
 - [HRT × muniQuant: Aluminium Bot & Algo Arena](https://github.com/OnlyChuds/hrt-algo-arena): 1st Place Trading & 2nd Place Algo Design (Dec 2026) — causal commodity trading state machine and Bayesian return predictor built with Răzvan Cosma.
 - [ChronoLux Digital Twin](https://github.com/pireu2/chronolux): DirectX 12 and Unity HDRP texture-space Monte Carlo path tracer for heritage light dosimetry (B.Sc. Thesis, 9.70).
-- [Takt: Agentic Procurement Engine](https://github.com/OnlyChuds/takt-engine): Autonomous procurement reconciliation agents over SQLite WAL + Hybrid FTS (OpenAI × CSEE Hackathon).
+- [Takt: Agentic Procurement Engine](https://github.com/OnlyChuds/takt-engine): Autonomous procurement reconciliation agents over SQLite WAL + Hybrid FTS (OpenAI × CSEE Hackathon), built with Răzvan Cosma.
 - [Agentic Social Honeypot](https://github.com/OnlyChuds/agentic-social-honey-pot): 3rd Place at START Hack Munich (Nov 2026) — six-agent social-engineering simulation platform built with Răzvan Cosma.
 - [BuildStack](https://github.com/pireu2/buildstack): AI materials discovery platform with split Node.js/FastAPI microservices, LangGraph agents, and pgvector hybrid search.
 - [Megagis: Topography & GIS](https://megagis.ro): Bilingual (RO/EN) production platform for SC MEGAGIS SRL.

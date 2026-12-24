@@ -95,6 +95,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     date: 'Dec 2026',
     featured: true,
     accent: { src: '/art/plates/printing-press-plate.webp', variant: 'br' },
+    teammates: [{ name: 'Răzvan Cosma', url: 'https://razvicosma.github.io/' }],
     summary:
       'Autonomous procurement agents reconciling ERP exports against multilingual delivery slips and contracts, running 18 deterministic and agentic detectors over SQLite WAL + Hybrid FTS.',
     stack: 'Python, FastAPI, Gemini, Next.js',

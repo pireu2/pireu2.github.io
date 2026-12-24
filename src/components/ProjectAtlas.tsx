@@ -80,11 +80,11 @@ export default function ProjectAtlas() {
                     {project.highlight}
                   </p>
                   <div className="card-bottom">
-                    <span className="card-stack">
-                      {project.stack}
+                    <div className="card-meta-col">
+                      <span className="card-stack">{project.stack}</span>
                       {project.teammates && project.teammates.length > 0 && (
-                        <>
-                          {' · with '}
+                        <span className="card-teammates">
+                          {'with '}
                           {project.teammates.map((t, idx) => (
                             <span key={t.url}>
                               {idx > 0 ? ', ' : ''}
@@ -98,9 +98,9 @@ export default function ProjectAtlas() {
                               </a>
                             </span>
                           ))}
-                        </>
+                        </span>
                       )}
-                    </span>
+                    </div>
                     <div className="card-links">
                       {project.links.map((link) => (
                         <a

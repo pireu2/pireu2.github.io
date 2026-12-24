@@ -143,8 +143,8 @@ const homeJsonLd = {
               src="/art/portrait-bust.webp"
               alt="Sebastian Duică — Software Engineer Intern at Apple and M.Sc. student at TUM"
               class="hero-arch-img"
-              width="640"
-              height="640"
+              width="340"
+              height="340"
               loading="eager"
               fetchpriority="high"
               decoding="async"
@@ -244,7 +244,22 @@ const homeJsonLd = {
                 <p class="card-summary">{leadProject.summary}</p>
                 <div class="card-foot">
                   <div class="card-bottom">
-                    <span class="card-stack">{leadProject.stack}</span>
+                    <span class="card-stack">
+                      {leadProject.stack}
+                      {leadProject.teammates && leadProject.teammates.length > 0 && (
+                        <>
+                          {' · with '}
+                          {leadProject.teammates.map((t, idx) => (
+                            <>
+                              {idx > 0 ? ', ' : ''}
+                              <a href={t.url} target="_blank" rel="noopener noreferrer" class="inline-link">
+                                {t.name}
+                              </a>
+                            </>
+                          ))}
+                        </>
+                      )}
+                    </span>
                     <div class="card-links">
                       {leadProject.links.map((link) => (
                         <a
@@ -252,6 +267,7 @@ const homeJsonLd = {
                           target="_blank"
                           rel="noopener noreferrer"
                           class="card-link"
+                          aria-label={`${link.label} — ${leadProject.title}`}
                         >
                           {link.label}
                         </a>
@@ -306,7 +322,22 @@ const homeJsonLd = {
                   </p>
 
                   <div class="card-bottom">
-                    <span class="card-stack">{project.stack}</span>
+                    <span class="card-stack">
+                      {project.stack}
+                      {project.teammates && project.teammates.length > 0 && (
+                        <>
+                          {' · with '}
+                          {project.teammates.map((t, tidx) => (
+                            <>
+                              {tidx > 0 ? ', ' : ''}
+                              <a href={t.url} target="_blank" rel="noopener noreferrer" class="inline-link">
+                                {t.name}
+                              </a>
+                            </>
+                          ))}
+                        </>
+                      )}
+                    </span>
                     <div class="card-links">
                       {project.links.map((link) => (
                         <a
@@ -314,6 +345,7 @@ const homeJsonLd = {
                           target="_blank"
                           rel="noopener noreferrer"
                           class="card-link"
+                          aria-label={`${link.label} — ${project.title}`}
                         >
                           {link.label}
                         </a>
@@ -340,19 +372,8 @@ const homeJsonLd = {
 
           <div class="route-timeline" id="route-timeline">
             <div class="route-spine-track" id="route-spine-track" aria-hidden="true">
-              <svg class="route-spine" id="route-spine-svg" viewBox="0 0 24 600" preserveAspectRatio="none">
-                <line id="route-track-line" x1="12" y1="0" x2="12" y2="600" stroke="rgba(17, 19, 18, 0.11)" stroke-width="1.5" />
-                <line
-                  id="route-ink"
-                  x1="12"
-                  y1="0"
-                  x2="12"
-                  y2="600"
-                  stroke="#9A2B22"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                />
-              </svg>
+              <span class="route-track-bar"></span>
+              <span class="route-ink-bar" id="route-ink"></span>
               <span class="route-nib" id="route-nib"></span>
             </div>
 
@@ -710,21 +731,6 @@ const homeJsonLd = {
     }
   }
 
-  :global(html.js-motion) [data-reveal] {
-    opacity: 0.15;
-    transform: translateY(8px);
-    transition:
-      opacity 380ms var(--ease-crisp) var(--reveal-delay, 0ms),
-      transform 380ms var(--ease-crisp) var(--reveal-delay, 0ms),
-      border-color 180ms var(--ease-crisp),
-      box-shadow 180ms var(--ease-crisp);
-  }
-
-  :global(html.js-motion) [data-reveal].is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
   /* Route Timeline */
   .route-timeline {
     position: relative;
@@ -740,10 +746,29 @@ const homeJsonLd = {
     z-index: 1;
   }
 
-  .route-spine {
-    width: 100%;
-    height: 100%;
+  .route-track-bar,
+  .route-ink-bar {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
     display: block;
+    border-radius: 999px;
+  }
+
+  .route-track-bar {
+    width: 1.5px;
+    margin-left: -0.75px;
+    background-color: rgba(17, 19, 18, 0.11);
+  }
+
+  .route-ink-bar {
+    width: 2px;
+    margin-left: -1px;
+    background-color: var(--accent-rubric);
+    transform-origin: top center;
+    transform: scaleY(0);
+    will-change: transform;
   }
 
   .route-nib {
@@ -813,32 +838,15 @@ const homeJsonLd = {
   :global(html.js-motion) .route-stop .stop-crest-img {
     transform: scale(0.94);
     opacity: 0.72;
-    filter: saturate(0.75) drop-shadow(0 5px 12px rgba(16, 20, 18, 0.10));
     transition:
       transform 360ms var(--ease-crisp),
-      opacity 360ms var(--ease-crisp),
-      filter 360ms var(--ease-crisp);
+      opacity 360ms var(--ease-crisp);
   }
 
   :global(html.js-motion) .route-stop.is-reached .stop-crest-img {
     transform: scale(1);
     opacity: 1;
-    filter: saturate(1) drop-shadow(0 8px 18px rgba(16, 20, 18, 0.18));
-  }
-
-  :global(html.js-motion) .route-stop .stop-card {
-    opacity: 0.84;
-    transform: translateY(6px);
-    transition:
-      opacity 360ms var(--ease-crisp),
-      transform 360ms var(--ease-crisp),
-      border-color 220ms var(--ease-crisp),
-      box-shadow 180ms var(--ease-crisp);
-  }
-
-  :global(html.js-motion) .route-stop.is-reached .stop-card {
-    opacity: 1;
-    transform: translateY(0);
+    filter: drop-shadow(0 8px 18px rgba(16, 20, 18, 0.18));
   }
 
   :global(html.js-motion) .route-stop.is-current .stop-card {
@@ -989,22 +997,6 @@ const homeJsonLd = {
     color: var(--ink-body);
   }
 
-  .inline-link {
-    color: var(--ink-primary);
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-color: var(--border-strong);
-    text-underline-offset: 3px;
-    transition: color 150ms ease, text-decoration-color 150ms ease;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .inline-link:hover {
-      color: var(--accent-rubric);
-      text-decoration-color: var(--accent-rubric);
-    }
-  }
-
   .honour-date {
     font-size: 0.82rem;
     color: var(--ink-muted);
@@ -1152,34 +1144,14 @@ const homeJsonLd = {
     heroObserver.observe(heroSection);
   }
 
-  // 1. One-Shot Editorial Reveals
-  const revealTargets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-
-  if (!prefersReducedMotion && revealTargets.length > 0) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const el = entry.target as HTMLElement;
-          el.classList.add('is-visible');
-          io.unobserve(el);
-        }
-      },
-      { threshold: 0.14, rootMargin: '0px 0px -36px 0px' },
-    );
-    for (const el of revealTargets) io.observe(el);
-  }
-
-  // 2. Route Spine Ending at Munich + Flowing Crimson Ink Nib + Crest/Card Sync
+  // 1. Route Spine Ending at Munich + GPU-Composited Crimson Ink Nib + Crest/Card Sync
   const timeline = document.getElementById('route-timeline');
   const track = document.getElementById('route-spine-track');
-  const spineSvg = document.getElementById('route-spine-svg') as SVGSVGElement | null;
-  const trackLine = document.getElementById('route-track-line') as SVGLineElement | null;
-  const inkLine = document.getElementById('route-ink') as SVGLineElement | null;
+  const inkLine = document.getElementById('route-ink') as HTMLElement | null;
   const nib = document.getElementById('route-nib');
   const stops = Array.from(document.querySelectorAll<HTMLElement>('.route-stop'));
 
-  if (timeline && track && spineSvg && trackLine && inkLine) {
+  if (timeline && track && inkLine) {
     let spanH = 600;
     let thresholds: number[] = stops.map((_, i) => (stops.length > 1 ? i / (stops.length - 1) : 0));
 
@@ -1204,17 +1176,13 @@ const homeJsonLd = {
       spanH = Math.max(1, endY - startY);
       track.style.top = `${startY.toFixed(1)}px`;
       track.style.height = `${spanH.toFixed(1)}px`;
-      spineSvg.setAttribute('viewBox', `0 0 24 ${spanH.toFixed(1)}`);
-      trackLine.setAttribute('y2', spanH.toFixed(1));
-      inkLine.setAttribute('y2', spanH.toFixed(1));
-      inkLine.style.strokeDasharray = `${spanH.toFixed(2)}`;
       thresholds = centers.map((cy) => (cy - startY) / spanH);
     };
 
     layoutSpine();
 
     if (prefersReducedMotion) {
-      inkLine.style.strokeDashoffset = '0';
+      inkLine.style.transform = 'scaleY(1)';
       if (nib) nib.style.opacity = '0';
       stops.forEach((s, i) => {
         s.classList.add('is-reached');
@@ -1239,7 +1207,7 @@ const homeJsonLd = {
 
       const renderRoute = () => {
         currentT += (targetT - currentT) * 0.14;
-        inkLine.style.strokeDashoffset = `${(spanH * (1 - currentT)).toFixed(2)}`;
+        inkLine.style.transform = `scaleY(${currentT.toFixed(4)})`;
 
         if (nib) {
           nib.style.transform = `translate3d(0, ${(currentT * spanH).toFixed(2)}px, 0)`;
@@ -1258,7 +1226,7 @@ const homeJsonLd = {
 
         if (Math.abs(targetT - currentT) < 0.001) {
           currentT = targetT;
-          inkLine.style.strokeDashoffset = `${(spanH * (1 - currentT)).toFixed(2)}`;
+          inkLine.style.transform = `scaleY(${currentT.toFixed(4)})`;
           if (nib) {
             nib.style.transform = `translate3d(0, ${(currentT * spanH).toFixed(2)}px, 0)`;
             nib.style.opacity = currentT > 0.01 && currentT < 0.992 ? '1' : '0';

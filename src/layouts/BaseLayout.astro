@@ -1,22 +1,26 @@
 ---
-import '@fontsource/pirata-one/latin-400.css';
-import '@fontsource/pirata-one/latin-ext-400.css';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-ext-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-ext-500.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-ext-600.css';
-import pirataLatinUrl from '@fontsource/pirata-one/files/pirata-one-latin-400-normal.woff2?url';
-import pirataExtUrl from '@fontsource/pirata-one/files/pirata-one-latin-ext-400-normal.woff2?url';
 import inter400Url from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
-import inter400ExtUrl from '@fontsource/inter/files/inter-latin-ext-400-normal.woff2?url';
 import inter500Url from '@fontsource/inter/files/inter-latin-500-normal.woff2?url';
-import inter500ExtUrl from '@fontsource/inter/files/inter-latin-ext-500-normal.woff2?url';
 import inter600Url from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
-import inter600ExtUrl from '@fontsource/inter/files/inter-latin-ext-600-normal.woff2?url';
 import '../styles/tokens.css';
 import '../styles/global.css';
+
+const pirataLatinB64 = readFileSync(
+  resolve(process.cwd(), 'node_modules/@fontsource/pirata-one/files/pirata-one-latin-400-normal.woff2'),
+).toString('base64');
+const pirataExtB64 = readFileSync(
+  resolve(process.cwd(), 'node_modules/@fontsource/pirata-one/files/pirata-one-latin-ext-400-normal.woff2'),
+).toString('base64');
+
+const pirataFontCss = `@font-face{font-family:'Pirata One';font-style:normal;font-display:block;font-weight:400;src:url(data:font/woff2;base64,${pirataExtB64}) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D1,U+02D7,U+02DD-02FF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Pirata One';font-style:normal;font-display:block;font-weight:400;src:url(data:font/woff2;base64,${pirataLatinB64}) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+FEFF,U+FFFD;}`;
 
 interface Props {
   title: string;
@@ -58,14 +62,10 @@ const robotsContent = noindex
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#FAFAF8" />
 
-    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={pirataLatinUrl} />
-    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={pirataExtUrl} />
+    <style is:inline set:html={pirataFontCss} />
     <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={inter400Url} />
-    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={inter400ExtUrl} />
     <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={inter500Url} />
-    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={inter500ExtUrl} />
     <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={inter600Url} />
-    <link rel="preload" as="font" type="font/woff2" crossorigin="anonymous" href={inter600ExtUrl} />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
